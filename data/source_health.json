@@ -1,0 +1,23 @@
+{
+  "mode": "incremental",
+  "window_start": "2026-12-16",
+  "window_end": "2026-12-25",
+  "universe_source": "nse_archive",
+  "universe_count": 100,
+  "macro_requested": 21,
+  "macro_ok_yfinance": 21,
+  "macro_recovered_stooq": [],
+  "equity_requested": 100,
+  "equity_ok_yfinance": 100,
+  "failed_symbols": [],
+  "rows_upserted": 842,
+  "bhavcopy": {
+    "files_downloaded": 0,
+    "files_cached": 14,
+    "files_missing_or_holiday": 0,
+    "rows_updated": 1400
+  },
+  "db_max_date": "2026-12-24",
+  "db_total_rows": 147497,
+  "db_distinct_symbols": 121
+}

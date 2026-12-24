@@ -1,0 +1,19 @@
+{
+  "index_champion": "base_ensemble_v1",
+  "index_challengers": [
+    "challenger_linear_v1"
+  ],
+  "stock_champion": "stock_ensemble_v1",
+  "stock_challengers": [
+    "stock_linear_v1"
+  ],
+  "top_n_picks": 5,
+  "active_features": {
+    "include_global_indices": true,
+    "include_commodities": true,
+    "include_fx_rates": true,
+    "include_breadth": true,
+    "include_delivery_pct": true
+  },
+  "notes": "Initial baseline configuration. Use cli.py decide to adopt or ditch challengers, features, or thresholds."
+}

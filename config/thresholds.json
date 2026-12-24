@@ -1,0 +1,38 @@
+{
+  "1W": {
+    "horizon_days": 5,
+    "mode": "atr",
+    "atr_upside_mult": 1.5,
+    "atr_downside_mult": 1.0,
+    "target_upside_pct": null,
+    "max_downside_pct": null,
+    "min_upside_pct": 1.5,
+    "max_upside_pct": 12.0,
+    "min_downside_pct": 1.0,
+    "max_downside_pct_cap": 8.0
+  },
+  "1M": {
+    "horizon_days": 21,
+    "mode": "atr",
+    "atr_upside_mult": 3.0,
+    "atr_downside_mult": 1.8,
+    "target_upside_pct": null,
+    "max_downside_pct": null,
+    "min_upside_pct": 3.0,
+    "max_upside_pct": 22.0,
+    "min_downside_pct": 2.0,
+    "max_downside_pct_cap": 14.0
+  },
+  "3M": {
+    "horizon_days": 63,
+    "mode": "atr",
+    "atr_upside_mult": 5.0,
+    "atr_downside_mult": 3.0,
+    "target_upside_pct": null,
+    "max_downside_pct": null,
+    "min_upside_pct": 6.0,
+    "max_upside_pct": 40.0,
+    "min_downside_pct": 3.5,
+    "max_downside_pct_cap": 22.0
+  }
+}

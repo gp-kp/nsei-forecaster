@@ -1,0 +1,135 @@
+name: Daily India Pre-Market Forecast
+
+on:
+  schedule:
+    # 02:45 UTC = 08:15 AM IST, Monday–Friday
+    - cron: '45 2 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      force_run:
+        description: 'Run even if NSE is closed (holiday/weekend test)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-forecast
+  cancel-in-progress: false
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    outputs:
+      ran_forecast: ${{ steps.market_check.outputs.should_run }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check if NSE India is open today
+        id: market_check
+        run: |
+          if [ "${{ inputs.force_run }}" = "true" ]; then
+            echo "Force run enabled — proceeding regardless of NSE calendar."
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          set +e
+          python cli.py check-market-open
+          rc=$?
+          set -e
+          if [ "$rc" -eq 0 ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "NSE is closed today — skipping forecast run."
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Restore market data & models cache
+        if: steps.market_check.outputs.should_run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/market_forecaster.db
+            data/models
+            data/bhavcopy
+            data/stock_backtest_preds.csv
+          key: market-data-v1-${{ github.run_id }}
+          restore-keys: |
+            market-data-v1-
+
+      - name: Restore portable parallel-run ledger
+        if: steps.market_check.outputs.should_run == 'true'
+        run: python cli.py import-ledger
+
+      - name: Ingest data (full backfill & train on cold cache; incremental otherwise)
+        if: steps.market_check.outputs.should_run == 'true'
+        run: |
+          if [ ! -f data/market_forecaster.db ] || [ ! -f data/models/index_nsei.pkl ]; then
+            echo "Cold cache detected — running full 5-year ingest and model training..."
+            python cli.py ingest --full
+            python cli.py train
+          else
+            echo "Warm cache found — running incremental ingest..."
+            python cli.py ingest
+          fi
+
+      - name: Reconcile actuals, generate forecast & build reports
+        if: steps.market_check.outputs.should_run == 'true'
+        run: python cli.py run-daily --skip-ingest
+
+      - name: Export portable parallel-run ledger
+        if: steps.market_check.outputs.should_run == 'true'
+        run: python cli.py export-ledger
+
+      - name: Stage GitHub Pages site
+        if: steps.market_check.outputs.should_run == 'true'
+        run: |
+          rm -rf site
+          mkdir -p site
+          cp -r reports/* site/
+          cp reports/latest.html site/index.html
+
+      - name: Upload GitHub Pages artifact
+        if: steps.market_check.outputs.should_run == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Commit updated ledger & reports
+        if: steps.market_check.outputs.should_run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ledger.json data/backtest_summary.json data/source_health.json reports/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: daily pre-market forecast update ($(TZ=Asia/Kolkata date +%Y-%m-%d))"
+            git push
+          fi
+
+  deploy-pages:
+    needs: forecast
+    if: needs.forecast.outputs.ran_forecast == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

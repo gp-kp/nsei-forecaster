@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+site/
+
+# Rebuildable/cached large data files (persisted in GitHub Actions cache; ledger is tracked as JSON)
+data/market_forecaster.db
+data/market_forecaster.db-shm
+data/market_forecaster.db-wal
+data/bhavcopy/
+data/models/
+data/stock_backtest_preds.csv
+data/*.log

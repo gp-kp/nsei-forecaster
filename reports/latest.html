@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="India Forecast">
+<meta name="theme-color" content="#2563eb">
+<title>India Pre-Market Report — 2026-12-25</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --pos: #10b981;
+    --pos-ink: #047857;
+    --pos-bg: #ecfdf5;
+    --neg: #ef4444;
+    --neg-ink: #b91c1c;
+    --neg-bg: #fef2f2;
+    --warn-ink: #92400e;
+    --info-ink: #1d4ed8;
+    --info-bg: #eff6ff;
+    --accent: #2563eb;
+    --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --border: #273449;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --pos: #34d399;
+    --pos-ink: #6ee7b7;
+    --pos-bg: rgba(16,185,129,0.16);
+    --neg: #f87171;
+    --neg-ink: #fca5a5;
+    --neg-bg: rgba(239,68,68,0.16);
+    --warn-ink: #fcd34d;
+    --info-ink: #93c5fd;
+    --info-bg: rgba(59,130,246,0.18);
+    --accent: #60a5fa;
+    --shadow: 0 2px 8px rgba(0,0,0,0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.45; font-size: 14px;
+  }
+  .container { max-width: 1320px; margin: 0 auto; padding: 20px 22px 48px; }
+  header.topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 16px 20px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; box-shadow: var(--shadow); margin-bottom: 16px;
+  }
+  h1 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+  h2 { margin: 2px 0 0; font-size: 18px; letter-spacing: -0.01em; }
+  h3 { margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .meta-line { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: 12px; color: var(--muted); align-items: center; }
+  code {
+    background: var(--surface-2); padding: 1px 6px; border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+  }
+  .theme-btn {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+  .pulse-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px; margin-bottom: 18px;
+  }
+  .pulse-pill {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 2px;
+  }
+  .pulse-name { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .pulse-val { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pulse-chg { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pos { color: var(--pos-ink); }
+  .neg { color: var(--neg-ink); }
+  .neutral { color: var(--muted); }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  .tiny { font-size: 11px; }
+  .eyebrow { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .section { margin-top: 24px; }
+  .section-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; margin-bottom: 12px;
+  }
+  .section-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px; box-shadow: var(--shadow);
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .fc-main { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+  .big-num { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .fc-stats { display: grid; grid-template-columns: repeat(3, auto); gap: 14px; }
+  .fc-stats div { display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+  .range-bar-wrap { margin: 10px 0 12px; }
+  .range-track { position: relative; height: 10px; background: var(--surface-2); border-radius: 999px; overflow: visible; }
+  .range-fill { position: absolute; top: 0; bottom: 0; background: rgba(37,99,235,0.28); border-radius: 999px; }
+  .range-zero { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--muted); opacity: 0.6; }
+  .range-marker { position: absolute; top: -3px; width: 14px; height: 14px; margin-left: -7px; background: var(--accent); border: 2px solid var(--surface); border-radius: 50%; }
+  .range-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
+  .driver-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 8px; }
+  .sig-tag {
+    display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 6px;
+    background: var(--surface-2); border: 1px solid var(--border); margin: 1px 2px 1px 0;
+  }
+  .sig-tag.pos { background: var(--pos-bg); color: var(--pos-ink); border-color: transparent; }
+  .sig-tag.neg { background: var(--neg-bg); color: var(--neg-ink); border-color: transparent; }
+  .chall-line {
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px;
+  }
+  .badge {
+    display: inline-block; font-size: 10.5px; font-weight: 700; padding: 3px 8px;
+    border-radius: 999px; letter-spacing: 0.03em; white-space: nowrap;
+  }
+  .badge-pos { background: var(--pos-bg); color: var(--pos-ink); }
+  .badge-neg { background: var(--neg-bg); color: var(--neg-ink); }
+  .badge-neu { background: var(--surface-2); color: var(--muted); }
+  .badge-info { background: var(--info-bg); color: var(--info-ink); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi-tile {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .kpi-label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 24px; font-weight: 800; margin: 4px 0; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .kpi-foot { font-size: 12px; color: var(--muted); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab-btn {
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .table-wrap { overflow-x: auto; }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.data-table.compact { font-size: 12px; }
+  table.data-table th {
+    text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--muted); padding: 9px 10px; border-bottom: 1px solid var(--border);
+    white-space: nowrap; user-select: none;
+  }
+  table.data-table.sortable th { cursor: pointer; }
+  table.data-table.sortable th:hover { color: var(--accent); }
+  table.data-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.data-table tbody tr:last-child td { border-bottom: none; }
+  table.data-table tbody tr:hover { background: var(--surface-2); }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  th.center, td.center { text-align: center; }
+  .empty-cell { text-align: center; color: var(--muted); padding: 18px !important; }
+  .bar-cell { min-width: 155px; }
+  .st-wrap { width: 100%; min-width: 140px; }
+  .st-track { position: relative; height: 8px; background: var(--surface-2); border-radius: 999px; margin-bottom: 3px; }
+  .st-mfe { position: absolute; top: 1px; bottom: 1px; background: rgba(37,99,235,0.28); border-radius: 999px; }
+  .st-tick { position: absolute; top: -2px; bottom: -2px; width: 2px; }
+  .st-tick.stop { background: var(--neg); }
+  .st-tick.entry { background: var(--muted); opacity: 0.7; }
+  .st-tick.target { background: var(--pos); }
+  .st-dot { position: absolute; top: -2px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 2px solid var(--surface); }
+  .st-dot.pos { background: var(--pos); }
+  .st-dot.neg { background: var(--neg); }
+  .st-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .cal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); }
+  .decision-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+  pre.cmd-box {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; overflow-x: auto; font-size: 12px; margin: 10px 0 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  footer { margin-top: 28px; font-size: 11.5px; color: var(--muted); text-align: center; }
+  .sub-gap { margin-top: 14px; }
+  @media (max-width: 640px) {
+    .container { padding: 12px 12px 36px; }
+    header.topbar { padding: 12px 14px; }
+    h1 { font-size: 17px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .pulse-strip { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .kpi-val { font-size: 20px; }
+    .big-num { font-size: 24px; }
+    .fc-stats { grid-template-columns: repeat(3, 1fr); width: 100%; gap: 8px; }
+    .card { padding: 14px; }
+    table.data-table { font-size: 12px; }
+    table.data-table th, table.data-table td { padding: 7px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="topbar">
+    <div>
+      <h1>India Pre-Market Intelligence Dashboard</h1>
+      <div class="meta-line">
+        <span>Forecast For: <strong>2026-12-25</strong></span>
+        <span>·</span>
+        <span>Generated: 2026-12-24 18:22 IST</span>
+        <span>·</span>
+        <span>Index Champ: <code>base_ensemble_v1</code></span>
+        <span>·</span>
+        <span>Stock Champ: <code>stock_ensemble_v1</code></span>
+        <span>·</span>
+        <span>Universe: Nifty 100 (100 tickers)</span>
+      </div>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">🌙 Dark Mode</button>
+  </header>
+
+  <section class="pulse-strip">
+    <div class="pulse-pill">  <span class="pulse-name">Nifty 50</span>  <span class="pulse-val">25,280.40</span>  <span class="pulse-chg neg">-0.96%</span></div>
+<div class="pulse-pill">  <span class="pulse-name">India VIX</span>  <span class="pulse-val">12.65</span>  <span class="pulse-chg neg">-3.18%</span></div>
+<div class="pulse-pill">  <span class="pulse-name">S&amp;P 500</span>  <span class="pulse-val">7,378.44</span>  <span class="pulse-chg pos">+0.82%</span></div>
+<div class="pulse-pill">  <span class="pulse-name">Nasdaq Composite</span>  <span class="pulse-val">25,028.96</span>  <span class="pulse-chg pos">+1.14%</span></div>
+<div class="pulse-pill">  <span class="pulse-name">Brent Crude</span>  <span class="pulse-val">87.85</span>  <span class="pulse-chg neg">-3.09%</span></div>
+<div class="pulse-pill">  <span class="pulse-name">Gold</span>  <span class="pulse-val">3,654.40</span>  <span class="pulse-chg pos">+0.99%</span></div>
+<div class="pulse-pill">  <span class="pulse-name">USD/INR</span>  <span class="pulse-val">92.92</span>  <span class="pulse-chg pos">+0.19%</span></div>
+<div class="pulse-pill">  <span class="pulse-name">US 10Y Yield</span>  <span class="pulse-val">5.03</span>  <span class="pulse-chg pos">+0.34%</span></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">Nifty 50 &amp; Sensex Pre-Market Forecast</h2>
+      <span class="muted small">Strictly point-in-time cues as of latest close</span>
+    </div>
+    <div class="grid-2">
+      <article class="card forecast-card">  <div class="card-head">    <div>      <div class="eyebrow">^NSEI · As of 2026-12-24 → For 2026-12-25</div>      <h2>Nifty 50</h2>    </div>    <span class="badge badge-neu">NEUTRAL</span>  </div>  <div class="fc-main">    <div class="fc-metric">      <div class="muted small">Expected Move</div>      <div class="big-num pos">+0.09%</div>      <div class="muted tiny">Close 25,280.40 → Est 25,302.90</div>    </div>    <div class="fc-stats">      <div><span class="muted">Prob Up</span><strong>49.5%</strong></div>      <div><span class="muted">Confidence</span><strong>1.0</strong></div>      <div><span class="muted">Champion</span><code>base_ensemble_v1</code></div>    </div>  </div>  <div class="range-bar-wrap">  <div class="range-track">    <div class="range-fill" style="left:14.8%;width:76.4%;"></div>    <div class="range-zero" style="left:50.0%;" title="0.00%"></div>    <div class="range-marker" style="left:53.0%;" title="Expected +0.09%"></div>  </div>  <div class="range-labels"><span>-1.06%</span><span>80% band</span><span>+1.24%</span></div></div>  <div class="driver-row"><span class="muted tiny">Top drivers:</span> <span class="sig-tag neg">tgt_bb_pctb (-0.192)</span><span class="sig-tag pos">vix_ret_5d (+0.122)</span><span class="sig-tag neg">tgt_close_pos (-0.099)</span><span class="sig-tag pos">breadth_median_ret_5d (+0.099)</span><span class="sig-tag pos">tgt_ret_1d (+0.091)</span></div>  <div class="chall-line">  <span>Challenger: <code>challenger_linear_v1</code></span>  <span><span class="badge badge-neg">BEARISH</span> · Prob Up 37.1% ·   <strong class="neg">-0.08%</strong></span></div></article><article class="card forecast-card">  <div class="card-head">    <div>      <div class="eyebrow">^BSESN · As of 2026-12-24 → For 2026-12-25</div>      <h2>Sensex</h2>    </div>    <span class="badge badge-neu">NEUTRAL</span>  </div>  <div class="fc-main">    <div class="fc-metric">      <div class="muted small">Expected Move</div>      <div class="big-num pos">+0.05%</div>      <div class="muted tiny">Close 82,179.20 → Est 82,218.65</div>    </div>    <div class="fc-stats">      <div><span class="muted">Prob Up</span><strong>47.4%</strong></div>      <div><span class="muted">Confidence</span><strong>5.3</strong></div>      <div><span class="muted">Champion</span><code>base_ensemble_v1</code></div>    </div>  </div>  <div class="range-bar-wrap">  <div class="range-track">    <div class="range-fill" style="left:12.6%;width:77.9%;"></div>    <div class="range-zero" style="left:50.0%;" title="0.00%"></div>    <div class="range-marker" style="left:51.6%;" title="Expected +0.05%"></div>  </div>  <div class="range-labels"><span>-1.12%</span><span>80% band</span><span>+1.22%</span></div></div>  <div class="driver-row"><span class="muted tiny">Top drivers:</span> <span class="sig-tag neg">tgt_bb_pctb (-0.150)</span><span class="sig-tag pos">vix_ret_5d (+0.141)</span><span class="sig-tag neg">tgt_close_pos (-0.111)</span><span class="sig-tag pos">breadth_median_ret_5d (+0.104)</span><span class="sig-tag pos">tgt_ret_10d (+0.080)</span></div>  <div class="chall-line">  <span>Challenger: <code>challenger_linear_v1</code></span>  <span><span class="badge badge-neu">NEUTRAL</span> · Prob Up 46.1% ·   <strong class="neg">-0.08%</strong></span></div></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">Parallel-Run Performance (Cumulative Live Actuals)</h2>
+      <span class="muted small">DB latest close: <code>2026-12-24</code></span>
+    </div>
+    
+    <div class="kpi-grid">
+      <div class="kpi-tile">
+        <div class="kpi-label">Index Sessions Evaluated</div>
+        <div class="kpi-val">1 <span class="kpi-sub">(4 rows)</span></div>
+        <div class="kpi-foot">MAE: 0.176% · 80% Band: 100.0%</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Evaluated Stock Picks</div>
+        <div class="kpi-val">15 <span class="kpi-sub">(2d elapsed)</span></div>
+        <div class="kpi-foot">Total logged: 30 picks · 8 index rows</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Cumulative Avg Return</div>
+        <div class="kpi-val neg">-0.50%</div>
+        <div class="kpi-foot">Alpha vs Nifty: <strong class="pos">+0.22%</strong></div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Positive / Barriers</div>
+        <div class="kpi-val">26.7%</div>
+        <div class="kpi-foot"><span class="pos">Target Hits: 0</span> · <span class="neg">Stop Hits: 1</span></div>
+      </div>
+    </div>
+    
+    <div class="grid-2">
+      <div class="card">
+        <h3>Index Model Live Scorecard</h3>
+        <div class="table-wrap">
+          <table class="data-table compact">
+            <thead><tr><th>Index</th><th>Model</th><th>Role</th><th class="num">Days</th><th class="num">Dir%</th><th class="num">MAE</th><th class="num">RMSE</th><th class="num">Band%</th></tr></thead>
+            <tbody><tr>  <td><strong>Sensex</strong></td>  <td><code>base_ensemble_v1</code></td>  <td><span class="badge badge-neu">champion</span></td>  <td class="num">1</td>  <td class="num">0.0%</td>  <td class="num">0.154%</td>  <td class="num">0.154%</td>  <td class="num">100.0%</td></tr><tr>  <td><strong>Sensex</strong></td>  <td><code>challenger_linear_v1</code></td>  <td><span class="badge badge-neu">challenger</span></td>  <td class="num">1</td>  <td class="num">0.0%</td>  <td class="num">0.063%</td>  <td class="num">0.063%</td>  <td class="num">100.0%</td></tr><tr>  <td><strong>Nifty 50</strong></td>  <td><code>base_ensemble_v1</code></td>  <td><span class="badge badge-neu">champion</span></td>  <td class="num">1</td>  <td class="num">0.0%</td>  <td class="num">0.268%</td>  <td class="num">0.268%</td>  <td class="num">100.0%</td></tr><tr>  <td><strong>Nifty 50</strong></td>  <td><code>challenger_linear_v1</code></td>  <td><span class="badge badge-neu">challenger</span></td>  <td class="num">1</td>  <td class="num">0.0%</td>  <td class="num">0.221%</td>  <td class="num">0.221%</td>  <td class="num">100.0%</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Stock Horizon Live Summary</h3>
+        <div class="table-wrap">
+          <table class="data-table compact">
+            <thead><tr><th>Horizon</th><th>Status</th><th class="num">Picks</th><th class="num">Avg Ret</th><th class="num">Alpha</th><th class="num">Win%</th><th class="num">Tgt Hit</th><th class="num">Stop Hit</th></tr></thead>
+            <tbody><tr>  <td><strong>1M</strong></td>  <td><span class="badge badge-info">OPEN</span></td>  <td class="num">5</td>  <td class="num neg">-0.42%</td>  <td class="num pos">+0.31%</td>  <td class="num">20.0%</td>  <td class="num pos">0.0%</td>  <td class="num neg">0.0%</td></tr><tr>  <td><strong>1W</strong></td>  <td><span class="badge badge-info">OPEN</span></td>  <td class="num">5</td>  <td class="num neg">-0.10%</td>  <td class="num pos">+0.62%</td>  <td class="num">40.0%</td>  <td class="num pos">0.0%</td>  <td class="num neg">20.0%</td></tr><tr>  <td><strong>3M</strong></td>  <td><span class="badge badge-info">OPEN</span></td>  <td class="num">5</td>  <td class="num neg">-1.00%</td>  <td class="num neg">-0.28%</td>  <td class="num">20.0%</td>  <td class="num pos">0.0%</td>  <td class="num neg">0.0%</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card sub-gap">
+      <h3>Daily Index Forecast vs. Actuals History</h3>
+      <div class="table-wrap">
+        <table class="data-table compact">
+          <thead><tr><th>For Date</th><th>Index</th><th>Model</th><th>Pred Dir</th><th class="num">Prob Up</th><th class="num">Pred</th><th class="num">Actual</th><th class="num">Abs Err</th><th class="center">80% Band</th><th class="center">Sign Hit</th></tr></thead>
+          <tbody><tr>  <td>2026-12-23</td>  <td><strong>Sensex</strong></td>  <td><code>challenger_linear_v1</code></td>  <td><span class="badge badge-neu">NEUTRAL</span></td>  <td class="num">45.5%</td>  <td class="num pos">+0.008%</td>  <td class="num pos">+0.071%</td>  <td class="num">0.063%</td>  <td class="center"><span class="badge badge-pos">YES</span></td>  <td class="center"><span class="badge badge-neu">MISS</span></td></tr><tr>  <td>2026-12-23</td>  <td><strong>Sensex</strong></td>  <td><code>base_ensemble_v1</code></td>  <td><span class="badge badge-neu">NEUTRAL</span></td>  <td class="num">46.4%</td>  <td class="num neg">-0.083%</td>  <td class="num pos">+0.071%</td>  <td class="num">0.154%</td>  <td class="center"><span class="badge badge-pos">YES</span></td>  <td class="center"><span class="badge badge-neu">MISS</span></td></tr><tr>  <td>2026-12-23</td>  <td><strong>Nifty 50</strong></td>  <td><code>challenger_linear_v1</code></td>  <td><span class="badge badge-neu">NEUTRAL</span></td>  <td class="num">34.3%</td>  <td class="num pos">+0.018%</td>  <td class="num pos">+0.239%</td>  <td class="num">0.221%</td>  <td class="center"><span class="badge badge-pos">YES</span></td>  <td class="center"><span class="badge badge-neu">MISS</span></td></tr><tr>  <td>2026-12-23</td>  <td><strong>Nifty 50</strong></td>  <td><code>base_ensemble_v1</code></td>  <td><span class="badge badge-neu">NEUTRAL</span></td>  <td class="num">37.9%</td>  <td class="num neg">-0.029%</td>  <td class="num pos">+0.239%</td>  <td class="num">0.268%</td>  <td class="center"><span class="badge badge-pos">YES</span></td>  <td class="center"><span class="badge badge-neu">MISS</span></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card sub-gap">
+      <div class="section-head" style="margin-bottom:8px;">
+        <h3 style="margin:0;">Tracked Stock Picks (Stop ↔ Entry ↔ Target)</h3>
+        <div class="tabs" id="trackedFilter">
+          <button class="tab-btn active" data-filter="ALL">All</button>
+          <button class="tab-btn" data-filter="1W">1W</button>
+          <button class="tab-btn" data-filter="1M">1M</button>
+          <button class="tab-btn" data-filter="3M">3M</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table compact" id="trackedTable">
+          <thead><tr>
+            <th>Entry Date</th><th>Horizon</th><th>Ticker</th><th class="num">Entry (₹)</th>
+            <th class="num">Latest (₹)</th><th class="num">Days</th><th class="num">Return</th>
+            <th class="num">Alpha</th><th>Stop ↔ Entry ↔ Target (blue=MAE..MFE)</th><th class="center">Outcome</th>
+          </tr></thead>
+          <tbody><tr data-horizon="1M">  <td>2026-12-22</td>  <td><span class="badge badge-neu">1M</span></td>  <td><strong>BAJAJHLDNG.NS</strong><div class="tiny muted">Financial Services</div></td>  <td class="num">11,533.00</td>  <td class="num">11,376.00</td>  <td class="num">2/21d</td>  <td class="num neg"><strong>-1.36%</strong></td>  <td class="num neg">-0.64%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:23.7%;width:17.8%;" title="MAE -2.39% to MFE +0.68%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -6.47%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +10.78%"></div>    <div class="st-dot neg" style="left:29.6%;" title="Current -1.36%"></div>  </div>  <div class="st-labels"><span class="neg">-6.5%</span><span>0%</span><span class="pos">+10.8%</span></div></div></td>  <td class="center"><span class="badge badge-info">OPEN</span></td></tr>
+<tr data-horizon="1M">  <td>2026-12-22</td>  <td><span class="badge badge-neu">1M</span></td>  <td><strong>HAL.NS</strong><div class="tiny muted">Capital Goods</div></td>  <td class="num">5,750.00</td>  <td class="num">5,678.00</td>  <td class="num">2/21d</td>  <td class="num neg"><strong>-1.25%</strong></td>  <td class="num neg">-0.53%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:24.5%;width:16.5%;" title="MAE -1.65% to MFE +0.45%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -4.77%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +7.95%"></div>    <div class="st-dot neg" style="left:27.7%;" title="Current -1.25%"></div>  </div>  <div class="st-labels"><span class="neg">-4.8%</span><span>0%</span><span class="pos">+8.0%</span></div></div></td>  <td class="center"><span class="badge badge-info">OPEN</span></td></tr>
+<tr data-horizon="1M">  <td>2026-12-22</td>  <td><span class="badge badge-neu">1M</span></td>  <td><strong>TMCV.NS</strong><div class="tiny muted">Capital Goods</div></td>  <td class="num">402.70</td>  <td class="num">401.10</td>  <td class="num">2/21d</td>  <td class="num neg"><strong>-0.40%</strong></td>  <td class="num pos">+0.33%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:32.1%;width:14.4%;" title="MAE -0.92% to MFE +1.56%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -6.44%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +10.73%"></div>    <div class="st-dot neg" style="left:35.2%;" title="Current -0.40%"></div>  </div>  <div class="st-labels"><span class="neg">-6.4%</span><span>0%</span><span class="pos">+10.7%</span></div></div></td>  <td class="center"><span class="badge badge-info">OPEN</span></td></tr>
+<tr data-horizon="1M">  <td>2026-12-22</td>  <td><span class="badge badge-neu">1M</span></td>  <td><strong>ADANIGREEN.NS</strong><div class="tiny muted">Power</div></td>  <td class="num">1,053.90</td>  <td class="num">1,072.20</td>  <td class="num">2/21d</td>  <td class="num pos"><strong>+1.74%</strong></td>  <td class="num pos">+2.46%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:30.6%;width:31.1%;" title="MAE -1.23% to MFE +4.28%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -6.65%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +11.08%"></div>    <div class="st-dot pos" style="left:47.3%;" title="Current +1.74%"></div>  </div>  <div class="st-labels"><span class="neg">-6.7%</span><span>0%</span><span class="pos">+11.1%</span></div></div></td>  <td class="center"><span class="badge badge-info">OPEN</span></td></tr>
+<tr data-horizon="1M">  <td>2026-12-22</td>  <td><span class="badge badge-neu">1M</span></td>  <td><strong>BSE.NS</strong><div class="tiny muted">Financial Services</div></td>  <td class="num">4,285.90</td>  <td class="num">4,251.00</td>  <td class="num">2/21d</td>  <td class="num neg"><strong>-0.81%</strong></td>  <td class="num neg">-0.09%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:28.3%;width:17.8%;" title="MAE -1.35% to MFE +1.24%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -5.47%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +9.11%"></div>    <div class="st-dot neg" style="left:32.0%;" title="Current -0.81%"></div>  </div>  <div class="st-labels"><span class="neg">-5.5%</span><span>0%</span><span class="pos">+9.1%</span></div></div></td>  <td class="center"><span class="badge badge-info">OPEN</span></td></tr>
+<tr data-horizon="1W">  <td>2026-12-22</td>  <td><span class="badge badge-neu">1W</span></td>  <td><strong>ADANIGREEN.NS</strong><div class="tiny muted">Power</div></td>  <td class="num">1,053.90</td>  <td class="num">1,072.20</td>  <td class="num">2/5d</td>  <td class="num pos"><strong>+1.74%</strong></td>  <td class="num pos">+2.46%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:26.7%;width:59.7%;" title="MAE -1.23% to MFE +4.28%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -3.69%"></div>    <div class="st-tick entry" style="left:40.0%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +5.54%"></div>    <div class="st-dot pos" style="left:58.8%;" title="Current +1.74%"></div>  </div>  <div class="st-labels"><span class="neg">-3.7%</span><span>0%</span><span class="pos">+5.5%</span></div></div></td>  <td class="center"><span class="badge badge-info">OPEN</span></td></tr>
+<tr data-horizon="1W">  <td>2026-12-22</td>  <td><span class="badge badge-neu">1W</span></td>  <td><strong>BAJAJHLDNG.NS</strong><div class="tiny muted">Financial Services</div></td>  <td class="num">11,533.00</td>  <td class="num">11,376.00</td>  <td class="num">2/5d</td>  <td class="num neg"><strong>-1.36%</strong></td>  <td class="num neg">-0.64%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:13.4%;width:34.2%;" title="MAE -2.39% to MFE +0.68%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -3.59%"></div>    <div class="st-tick entry" style="left:40.0%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +5.39%"></div>    <div class="st-dot neg" style="left:24.8%;" title="Current -1.36%"></div>  </div>  <div class="st-labels"><span class="neg">-3.6%</span><span>0%</span><span class="pos">+5.4%</span></div></div></td>  <td class="center"><span class="badge badge-info">OPEN</span></td></tr>
+<tr data-horizon="1W">  <td>2026-12-22</td>  <td><span class="badge badge-neu">1W</span></td>  <td><strong>BSE.NS</strong><div class="tiny muted">Financial Services</div></td>  <td class="num">4,285.90</td>  <td class="num">4,251.00</td>  <td class="num">2/5d</td>  <td class="num neg"><strong>-0.81%</strong></td>  <td class="num neg">-0.09%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:22.2%;width:34.1%;" title="MAE -1.35% to MFE +1.24%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -3.04%"></div>    <div class="st-tick entry" style="left:40.0%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +4.56%"></div>    <div class="st-dot neg" style="left:29.3%;" title="Current -0.81%"></div>  </div>  <div class="st-labels"><span class="neg">-3.0%</span><span>0%</span><span class="pos">+4.6%</span></div></div></td>  <td class="center"><span class="badge badge-info">OPEN</span></td></tr>
+<tr data-horizon="1W">  <td>2026-12-22</td>  <td><span class="badge badge-neu">1W</span></td>  <td><strong>ADANIENSOL.NS</strong><div class="tiny muted">Power</div></td>  <td class="num">1,265.50</td>  <td class="num">1,258.00</td>  <td class="num">2/5d</td>  <td class="num neg"><strong>-0.59%</strong></td>  <td class="num pos">+0.13%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:0.0%;width:70.1%;" title="MAE -3.92% to MFE +2.69%"></div>    <div class="st-tick stop" style="left:2.7%;" title="Stop -3.67%"></div>    <div class="st-tick entry" style="left:41.6%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +5.51%"></div>    <div class="st-dot neg" style="left:35.3%;" title="Current -0.59%"></div>  </div>  <div class="st-labels"><span class="neg">-3.7%</span><span>0%</span><span class="pos">+5.5%</span></div></div></td>  <td class="center"><span class="badge badge-neg">STOP HIT</span></td></tr>
+<tr data-horizon="1W">  <td>2026-12-22</td>  <td><span class="badge badge-neu">1W</span></td>  <td><strong>PNB.NS</strong><div class="tiny muted">Financial Services</div></td>  <td class="num">141.73</td>  <td class="num">142.49</td>  <td class="num">2/5d</td>  <td class="num pos"><strong>+0.54%</strong></td>  <td class="num pos">+1.26%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:27.3%;width:38.3%;" title="MAE -1.02% to MFE +2.06%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -3.22%"></div>    <div class="st-tick entry" style="left:40.0%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +4.83%"></div>    <div class="st-dot pos" style="left:46.7%;" title="Current +0.54%"></div>  </div>  <div class="st-labels"><span class="neg">-3.2%</span><span>0%</span><span class="pos">+4.8%</span></div></div></td>  <td class="center"><span class="badge badge-info">OPEN</span></td></tr>
+<tr data-horizon="3M">  <td>2026-12-22</td>  <td><span class="badge badge-neu">3M</span></td>  <td><strong>TMCV.NS</strong><div class="tiny muted">Capital Goods</div></td>  <td class="num">402.70</td>  <td class="num">401.10</td>  <td class="num">2/63d</td>  <td class="num neg"><strong>-0.40%</strong></td>  <td class="num pos">+0.33%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:34.3%;width:8.7%;" title="MAE -0.92% to MFE +1.56%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -10.73%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +17.88%"></div>    <div class="st-dot neg" style="left:36.1%;" title="Current -0.40%"></div>  </div>  <div class="st-labels"><span class="neg">-10.7%</span><span>0%</span><span class="pos">+17.9%</span></div></div></td>  <td class="center"><span class="badge badge-info">OPEN</span></td></tr>
+<tr data-horizon="3M">  <td>2026-12-22</td>  <td><span class="badge badge-neu">3M</span></td>  <td><strong>BAJAJHLDNG.NS</strong><div class="tiny muted">Financial Services</div></td>  <td class="num">11,533.00</td>  <td class="num">11,376.00</td>  <td class="num">2/63d</td>  <td class="num neg"><strong>-1.36%</strong></td>  <td class="num neg">-0.64%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:29.2%;width:10.7%;" title="MAE -2.39% to MFE +0.68%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -10.78%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +17.97%"></div>    <div class="st-dot neg" style="left:32.8%;" title="Current -1.36%"></div>  </div>  <div class="st-labels"><span class="neg">-10.8%</span><span>0%</span><span class="pos">+18.0%</span></div></div></td>  <td class="center"><span class="badge badge-info">OPEN</span></td></tr>
+<tr data-horizon="3M">  <td>2026-12-22</td>  <td><span class="badge badge-neu">3M</span></td>  <td><strong>HAL.NS</strong><div class="tiny muted">Capital Goods</div></td>  <td class="num">5,750.00</td>  <td class="num">5,678.00</td>  <td class="num">2/63d</td>  <td class="num neg"><strong>-1.25%</strong></td>  <td class="num neg">-0.53%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:29.7%;width:9.9%;" title="MAE -1.65% to MFE +0.45%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -7.95%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +13.25%"></div>    <div class="st-dot neg" style="left:31.6%;" title="Current -1.25%"></div>  </div>  <div class="st-labels"><span class="neg">-8.0%</span><span>0%</span><span class="pos">+13.2%</span></div></div></td>  <td class="center"><span class="badge badge-info">OPEN</span></td></tr>
+<tr data-horizon="3M">  <td>2026-12-22</td>  <td><span class="badge badge-neu">3M</span></td>  <td><strong>UNIONBANK.NS</strong><div class="tiny muted">Financial Services</div></td>  <td class="num">193.70</td>  <td class="num">196.44</td>  <td class="num">2/63d</td>  <td class="num pos"><strong>+1.41%</strong></td>  <td class="num pos">+2.14%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:33.7%;width:11.4%;" title="MAE -1.08% to MFE +2.19%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -10.74%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +17.90%"></div>    <div class="st-dot pos" style="left:42.4%;" title="Current +1.41%"></div>  </div>  <div class="st-labels"><span class="neg">-10.7%</span><span>0%</span><span class="pos">+17.9%</span></div></div></td>  <td class="center"><span class="badge badge-info">OPEN</span></td></tr>
+<tr data-horizon="3M">  <td>2026-12-22</td>  <td><span class="badge badge-neu">3M</span></td>  <td><strong>HCLTECH.NS</strong><div class="tiny muted">Information Technology</div></td>  <td class="num">1,443.10</td>  <td class="num">1,394.00</td>  <td class="num">2/63d</td>  <td class="num neg"><strong>-3.40%</strong></td>  <td class="num neg">-2.68%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:22.0%;width:19.3%;" title="MAE -3.97% to MFE +0.96%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -9.59%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +15.98%"></div>    <div class="st-dot neg" style="left:24.2%;" title="Current -3.40%"></div>  </div>  <div class="st-labels"><span class="neg">-9.6%</span><span>0%</span><span class="pos">+16.0%</span></div></div></td>  <td class="center"><span class="badge badge-info">OPEN</span></td></tr>
+<tr data-horizon="1M">  <td>2026-12-24</td>  <td><span class="badge badge-neu">1M</span></td>  <td><strong>BOSCHLTD.NS</strong><div class="tiny muted">Automobile and Auto Components</div></td>  <td class="num">2,900.00</td>  <td class="num">nan</td>  <td class="num">0/21d</td>  <td class="num neutral"><strong>+nan%</strong></td>  <td class="num neutral">+nan%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:100.0%;width:1.5%;" title="MAE +nan% to MFE +nan%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -14.00%"></div>    <div class="st-tick entry" style="left:38.9%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +22.00%"></div>    <div class="st-dot neg" style="left:100.0%;" title="Current +nan%"></div>  </div>  <div class="st-labels"><span class="neg">-14.0%</span><span>0%</span><span class="pos">+22.0%</span></div></div></td>  <td class="center"><span class="badge badge-neu">PENDING</span></td></tr>
+<tr data-horizon="1M">  <td>2026-12-24</td>  <td><span class="badge badge-neu">1M</span></td>  <td><strong>BAJAJHLDNG.NS</strong><div class="tiny muted">Financial Services</div></td>  <td class="num">11,376.00</td>  <td class="num">nan</td>  <td class="num">0/21d</td>  <td class="num neutral"><strong>+nan%</strong></td>  <td class="num neutral">+nan%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:100.0%;width:1.5%;" title="MAE +nan% to MFE +nan%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -6.35%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +10.59%"></div>    <div class="st-dot neg" style="left:100.0%;" title="Current +nan%"></div>  </div>  <div class="st-labels"><span class="neg">-6.3%</span><span>0%</span><span class="pos">+10.6%</span></div></div></td>  <td class="center"><span class="badge badge-neu">PENDING</span></td></tr>
+<tr data-horizon="1M">  <td>2026-12-24</td>  <td><span class="badge badge-neu">1M</span></td>  <td><strong>HAL.NS</strong><div class="tiny muted">Capital Goods</div></td>  <td class="num">5,678.00</td>  <td class="num">nan</td>  <td class="num">0/21d</td>  <td class="num neutral"><strong>+nan%</strong></td>  <td class="num neutral">+nan%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:100.0%;width:1.5%;" title="MAE +nan% to MFE +nan%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -4.63%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +7.71%"></div>    <div class="st-dot neg" style="left:100.0%;" title="Current +nan%"></div>  </div>  <div class="st-labels"><span class="neg">-4.6%</span><span>0%</span><span class="pos">+7.7%</span></div></div></td>  <td class="center"><span class="badge badge-neu">PENDING</span></td></tr>
+<tr data-horizon="1M">  <td>2026-12-24</td>  <td><span class="badge badge-neu">1M</span></td>  <td><strong>BSE.NS</strong><div class="tiny muted">Financial Services</div></td>  <td class="num">4,251.00</td>  <td class="num">nan</td>  <td class="num">0/21d</td>  <td class="num neutral"><strong>+nan%</strong></td>  <td class="num neutral">+nan%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:100.0%;width:1.5%;" title="MAE +nan% to MFE +nan%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -5.29%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +8.81%"></div>    <div class="st-dot neg" style="left:100.0%;" title="Current +nan%"></div>  </div>  <div class="st-labels"><span class="neg">-5.3%</span><span>0%</span><span class="pos">+8.8%</span></div></div></td>  <td class="center"><span class="badge badge-neu">PENDING</span></td></tr>
+<tr data-horizon="1M">  <td>2026-12-24</td>  <td><span class="badge badge-neu">1M</span></td>  <td><strong>ADANIENSOL.NS</strong><div class="tiny muted">Power</div></td>  <td class="num">1,258.00</td>  <td class="num">nan</td>  <td class="num">0/21d</td>  <td class="num neutral"><strong>+nan%</strong></td>  <td class="num neutral">+nan%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:100.0%;width:1.5%;" title="MAE +nan% to MFE +nan%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -7.33%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +12.22%"></div>    <div class="st-dot neg" style="left:100.0%;" title="Current +nan%"></div>  </div>  <div class="st-labels"><span class="neg">-7.3%</span><span>0%</span><span class="pos">+12.2%</span></div></div></td>  <td class="center"><span class="badge badge-neu">PENDING</span></td></tr>
+<tr data-horizon="1W">  <td>2026-12-24</td>  <td><span class="badge badge-neu">1W</span></td>  <td><strong>ADANIGREEN.NS</strong><div class="tiny muted">Power</div></td>  <td class="num">1,072.20</td>  <td class="num">nan</td>  <td class="num">0/5d</td>  <td class="num neutral"><strong>+nan%</strong></td>  <td class="num neutral">+nan%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:100.0%;width:1.5%;" title="MAE +nan% to MFE +nan%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -3.73%"></div>    <div class="st-tick entry" style="left:40.0%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +5.59%"></div>    <div class="st-dot neg" style="left:100.0%;" title="Current +nan%"></div>  </div>  <div class="st-labels"><span class="neg">-3.7%</span><span>0%</span><span class="pos">+5.6%</span></div></div></td>  <td class="center"><span class="badge badge-neu">PENDING</span></td></tr>
+<tr data-horizon="1W">  <td>2026-12-24</td>  <td><span class="badge badge-neu">1W</span></td>  <td><strong>TECHM.NS</strong><div class="tiny muted">Information Technology</div></td>  <td class="num">890.70</td>  <td class="num">nan</td>  <td class="num">0/5d</td>  <td class="num neutral"><strong>+nan%</strong></td>  <td class="num neutral">+nan%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:100.0%;width:1.5%;" title="MAE +nan% to MFE +nan%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -3.23%"></div>    <div class="st-tick entry" style="left:40.0%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +4.84%"></div>    <div class="st-dot neg" style="left:100.0%;" title="Current +nan%"></div>  </div>  <div class="st-labels"><span class="neg">-3.2%</span><span>0%</span><span class="pos">+4.8%</span></div></div></td>  <td class="center"><span class="badge badge-neu">PENDING</span></td></tr>
+<tr data-horizon="1W">  <td>2026-12-24</td>  <td><span class="badge badge-neu">1W</span></td>  <td><strong>BSE.NS</strong><div class="tiny muted">Financial Services</div></td>  <td class="num">4,251.00</td>  <td class="num">nan</td>  <td class="num">0/5d</td>  <td class="num neutral"><strong>+nan%</strong></td>  <td class="num neutral">+nan%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:100.0%;width:1.5%;" title="MAE +nan% to MFE +nan%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -2.94%"></div>    <div class="st-tick entry" style="left:40.1%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +4.40%"></div>    <div class="st-dot neg" style="left:100.0%;" title="Current +nan%"></div>  </div>  <div class="st-labels"><span class="neg">-2.9%</span><span>0%</span><span class="pos">+4.4%</span></div></div></td>  <td class="center"><span class="badge badge-neu">PENDING</span></td></tr>
+<tr data-horizon="1W">  <td>2026-12-24</td>  <td><span class="badge badge-neu">1W</span></td>  <td><strong>ADANIENSOL.NS</strong><div class="tiny muted">Power</div></td>  <td class="num">1,258.00</td>  <td class="num">nan</td>  <td class="num">0/5d</td>  <td class="num neutral"><strong>+nan%</strong></td>  <td class="num neutral">+nan%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:100.0%;width:1.5%;" title="MAE +nan% to MFE +nan%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -4.07%"></div>    <div class="st-tick entry" style="left:40.0%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +6.11%"></div>    <div class="st-dot neg" style="left:100.0%;" title="Current +nan%"></div>  </div>  <div class="st-labels"><span class="neg">-4.1%</span><span>0%</span><span class="pos">+6.1%</span></div></div></td>  <td class="center"><span class="badge badge-neu">PENDING</span></td></tr>
+<tr data-horizon="1W">  <td>2026-12-24</td>  <td><span class="badge badge-neu">1W</span></td>  <td><strong>AMBUJACEM.NS</strong><div class="tiny muted">Construction Materials</div></td>  <td class="num">327.90</td>  <td class="num">nan</td>  <td class="num">0/5d</td>  <td class="num neutral"><strong>+nan%</strong></td>  <td class="num neutral">+nan%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:100.0%;width:1.5%;" title="MAE +nan% to MFE +nan%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -3.16%"></div>    <div class="st-tick entry" style="left:40.0%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +4.74%"></div>    <div class="st-dot neg" style="left:100.0%;" title="Current +nan%"></div>  </div>  <div class="st-labels"><span class="neg">-3.2%</span><span>0%</span><span class="pos">+4.7%</span></div></div></td>  <td class="center"><span class="badge badge-neu">PENDING</span></td></tr>
+<tr data-horizon="3M">  <td>2026-12-24</td>  <td><span class="badge badge-neu">3M</span></td>  <td><strong>BOSCHLTD.NS</strong><div class="tiny muted">Automobile and Auto Components</div></td>  <td class="num">2,900.00</td>  <td class="num">nan</td>  <td class="num">0/63d</td>  <td class="num neutral"><strong>+nan%</strong></td>  <td class="num neutral">+nan%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:100.0%;width:1.5%;" title="MAE +nan% to MFE +nan%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -22.00%"></div>    <div class="st-tick entry" style="left:35.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +40.00%"></div>    <div class="st-dot neg" style="left:100.0%;" title="Current +nan%"></div>  </div>  <div class="st-labels"><span class="neg">-22.0%</span><span>0%</span><span class="pos">+40.0%</span></div></div></td>  <td class="center"><span class="badge badge-neu">PENDING</span></td></tr>
+<tr data-horizon="3M">  <td>2026-12-24</td>  <td><span class="badge badge-neu">3M</span></td>  <td><strong>TMCV.NS</strong><div class="tiny muted">Capital Goods</div></td>  <td class="num">401.10</td>  <td class="num">nan</td>  <td class="num">0/63d</td>  <td class="num neutral"><strong>+nan%</strong></td>  <td class="num neutral">+nan%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:100.0%;width:1.5%;" title="MAE +nan% to MFE +nan%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -10.16%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +16.93%"></div>    <div class="st-dot neg" style="left:100.0%;" title="Current +nan%"></div>  </div>  <div class="st-labels"><span class="neg">-10.2%</span><span>0%</span><span class="pos">+16.9%</span></div></div></td>  <td class="center"><span class="badge badge-neu">PENDING</span></td></tr>
+<tr data-horizon="3M">  <td>2026-12-24</td>  <td><span class="badge badge-neu">3M</span></td>  <td><strong>BAJAJHLDNG.NS</strong><div class="tiny muted">Financial Services</div></td>  <td class="num">11,376.00</td>  <td class="num">nan</td>  <td class="num">0/63d</td>  <td class="num neutral"><strong>+nan%</strong></td>  <td class="num neutral">+nan%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:100.0%;width:1.5%;" title="MAE +nan% to MFE +nan%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -10.59%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +17.65%"></div>    <div class="st-dot neg" style="left:100.0%;" title="Current +nan%"></div>  </div>  <div class="st-labels"><span class="neg">-10.6%</span><span>0%</span><span class="pos">+17.6%</span></div></div></td>  <td class="center"><span class="badge badge-neu">PENDING</span></td></tr>
+<tr data-horizon="3M">  <td>2026-12-24</td>  <td><span class="badge badge-neu">3M</span></td>  <td><strong>HCLTECH.NS</strong><div class="tiny muted">Information Technology</div></td>  <td class="num">1,394.00</td>  <td class="num">nan</td>  <td class="num">0/63d</td>  <td class="num neutral"><strong>+nan%</strong></td>  <td class="num neutral">+nan%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:100.0%;width:1.5%;" title="MAE +nan% to MFE +nan%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -9.86%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +16.43%"></div>    <div class="st-dot neg" style="left:100.0%;" title="Current +nan%"></div>  </div>  <div class="st-labels"><span class="neg">-9.9%</span><span>0%</span><span class="pos">+16.4%</span></div></div></td>  <td class="center"><span class="badge badge-neu">PENDING</span></td></tr>
+<tr data-horizon="3M">  <td>2026-12-24</td>  <td><span class="badge badge-neu">3M</span></td>  <td><strong>HAL.NS</strong><div class="tiny muted">Capital Goods</div></td>  <td class="num">5,678.00</td>  <td class="num">nan</td>  <td class="num">0/63d</td>  <td class="num neutral"><strong>+nan%</strong></td>  <td class="num neutral">+nan%</td>  <td class="bar-cell"><div class="st-wrap">  <div class="st-track">    <div class="st-mfe" style="left:100.0%;width:1.5%;" title="MAE +nan% to MFE +nan%"></div>    <div class="st-tick stop" style="left:0.0%;" title="Stop -7.71%"></div>    <div class="st-tick entry" style="left:37.5%;" title="Entry 0%"></div>    <div class="st-tick target" style="left:100.0%;" title="Target +12.85%"></div>    <div class="st-dot neg" style="left:100.0%;" title="Current +nan%"></div>  </div>  <div class="st-labels"><span class="neg">-7.7%</span><span>0%</span><span class="pos">+12.8%</span></div></div></td>  <td class="center"><span class="badge badge-neu">PENDING</span></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">Latest Stock Suggestions (As of 2026-12-24)</h2>
+      <div class="tabs" id="sugTabs">
+        <button class="tab-btn active" data-target="sug-1W">1-Week (5d)</button>
+        <button class="tab-btn" data-target="sug-1M">1-Month (21d)</button>
+        <button class="tab-btn" data-target="sug-3M">3-Month (63d)</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tab-panel active" id="sug-1W">  <div class="table-wrap">    <table class="data-table sortable">      <thead><tr>        <th>#</th><th>Ticker</th><th class="num">Entry</th><th class="num">Pred Alpha</th>        <th class="num">Target Upside</th><th class="num">Max Downside</th><th class="num">R:R</th>        <th>Mode</th><th>Key Signals</th>      </tr></thead>      <tbody><tr>  <td class="num">1</td>  <td><strong>ADANIGREEN.NS</strong><div class="tiny muted">Adani Green Energy Ltd. · Power</div></td>  <td class="num" data-sort="1072.2">₹1,072.20</td>  <td class="num pos" data-sort="0.68"><strong>+0.68%</strong></td>  <td class="num pos" data-sort="5.59">+5.59%<div class="tiny muted">₹1,132.14</div></td>  <td class="num neg" data-sort="3.73">-3.73%<div class="tiny muted">₹1,032.21</div></td>  <td class="num" data-sort="1.5"><strong>1.50x</strong></td>  <td><code>atr(1.5x/1.0x)</code></td>  <td><span class="sig-tag">1W move: -3.6%</span><span class="sig-tag">RSI14: 26 (oversold)</span></td></tr>
+<tr>  <td class="num">2</td>  <td><strong>TECHM.NS</strong><div class="tiny muted">Tech Mahindra Ltd. · Information Technology</div></td>  <td class="num" data-sort="890.7">₹890.70</td>  <td class="num pos" data-sort="0.45"><strong>+0.45%</strong></td>  <td class="num pos" data-sort="4.84">+4.84%<div class="tiny muted">₹933.81</div></td>  <td class="num neg" data-sort="3.23">-3.23%<div class="tiny muted">₹861.93</div></td>  <td class="num" data-sort="1.5"><strong>1.50x</strong></td>  <td><code>atr(1.5x/1.0x)</code></td>  <td><span class="sig-tag">3M mom: +14.8%</span><span class="sig-tag">RSI14: 42 (oversold)</span><span class="sig-tag">Near 52W high (-7.5%)</span></td></tr>
+<tr>  <td class="num">3</td>  <td><strong>BSE.NS</strong><div class="tiny muted">BSE Ltd. · Financial Services</div></td>  <td class="num" data-sort="4251.0">₹4,251.00</td>  <td class="num pos" data-sort="0.41"><strong>+0.41%</strong></td>  <td class="num pos" data-sort="4.4">+4.40%<div class="tiny muted">₹4,438.04</div></td>  <td class="num neg" data-sort="2.94">-2.94%<div class="tiny muted">₹4,126.02</div></td>  <td class="num" data-sort="1.5"><strong>1.50x</strong></td>  <td><code>atr(1.5x/1.0x)</code></td>  <td><span class="sig-tag">RS vs Nifty 21D: +14.7%</span><span class="sig-tag">3M mom: +31.4%</span><span class="sig-tag">RSI14: 62 (constructive)</span><span class="sig-tag">Near 52W high (-3.5%)</span></td></tr>
+<tr>  <td class="num">4</td>  <td><strong>ADANIENSOL.NS</strong><div class="tiny muted">Adani Energy Solutions Ltd. · Power</div></td>  <td class="num" data-sort="1258.0">₹1,258.00</td>  <td class="num pos" data-sort="0.38"><strong>+0.38%</strong></td>  <td class="num pos" data-sort="6.11">+6.11%<div class="tiny muted">₹1,334.86</div></td>  <td class="num neg" data-sort="4.07">-4.07%<div class="tiny muted">₹1,206.80</div></td>  <td class="num" data-sort="1.5"><strong>1.50x</strong></td>  <td><code>atr(1.5x/1.0x)</code></td>  <td><span class="sig-tag">1W move: -4.2%</span><span class="sig-tag">RSI14: 37 (oversold)</span><span class="sig-tag">Vol surge 1.8x</span></td></tr>
+<tr>  <td class="num">5</td>  <td><strong>AMBUJACEM.NS</strong><div class="tiny muted">Ambuja Cements Ltd. · Construction Materials</div></td>  <td class="num" data-sort="327.9">₹327.90</td>  <td class="num pos" data-sort="0.35"><strong>+0.35%</strong></td>  <td class="num pos" data-sort="4.74">+4.74%<div class="tiny muted">₹343.44</div></td>  <td class="num neg" data-sort="3.16">-3.16%<div class="tiny muted">₹317.54</div></td>  <td class="num" data-sort="1.5"><strong>1.50x</strong></td>  <td><code>atr(1.5x/1.0x)</code></td>  <td><span class="sig-tag">1W move: -4.9%</span><span class="sig-tag">RSI14: 28 (oversold)</span><span class="sig-tag">Vol surge 1.5x</span></td></tr></tbody>    </table>  </div></div><div class="tab-panel " id="sug-1M">  <div class="table-wrap">    <table class="data-table sortable">      <thead><tr>        <th>#</th><th>Ticker</th><th class="num">Entry</th><th class="num">Pred Alpha</th>        <th class="num">Target Upside</th><th class="num">Max Downside</th><th class="num">R:R</th>        <th>Mode</th><th>Key Signals</th>      </tr></thead>      <tbody><tr>  <td class="num">1</td>  <td><strong>BOSCHLTD.NS</strong><div class="tiny muted">Bosch Ltd. · Automobile and Auto Components</div></td>  <td class="num" data-sort="2900.0">₹2,900.00</td>  <td class="num pos" data-sort="24.23"><strong>+24.23%</strong></td>  <td class="num pos" data-sort="22.0">+22.00%<div class="tiny muted">₹3,538.00</div></td>  <td class="num neg" data-sort="14.0">-14.00%<div class="tiny muted">₹2,494.00</div></td>  <td class="num" data-sort="1.57"><strong>1.57x</strong></td>  <td><code>atr(3.0x/1.8x)</code></td>  <td><span class="sig-tag">RSI14: 12 (oversold)</span><span class="sig-tag">Vol surge 5.7x</span></td></tr>
+<tr>  <td class="num">2</td>  <td><strong>BAJAJHLDNG.NS</strong><div class="tiny muted">Bajaj Holdings &amp; Investment Ltd. · Financial Services</div></td>  <td class="num" data-sort="11376.0">₹11,376.00</td>  <td class="num pos" data-sort="1.98"><strong>+1.98%</strong></td>  <td class="num pos" data-sort="10.59">+10.59%<div class="tiny muted">₹12,580.72</div></td>  <td class="num neg" data-sort="6.35">-6.35%<div class="tiny muted">₹10,653.62</div></td>  <td class="num" data-sort="1.67"><strong>1.67x</strong></td>  <td><code>atr(3.0x/1.8x)</code></td>  <td><span class="sig-tag">1W move: -2.6%</span><span class="sig-tag">RSI14: 45 (oversold)</span></td></tr>
+<tr>  <td class="num">3</td>  <td><strong>HAL.NS</strong><div class="tiny muted">Hindustan Aeronautics Ltd. · Capital Goods</div></td>  <td class="num" data-sort="5678.0">₹5,678.00</td>  <td class="num pos" data-sort="1.72"><strong>+1.72%</strong></td>  <td class="num pos" data-sort="7.71">+7.71%<div class="tiny muted">₹6,115.77</div></td>  <td class="num neg" data-sort="4.63">-4.63%<div class="tiny muted">₹5,415.11</div></td>  <td class="num" data-sort="1.67"><strong>1.67x</strong></td>  <td><code>atr(3.0x/1.8x)</code></td>  <td><span class="sig-tag">RS vs Nifty 21D: +17.1%</span><span class="sig-tag">3M mom: +18.3%</span><span class="sig-tag">RSI14: 69 (extended)</span><span class="sig-tag">Near 52W high (-1.5%)</span></td></tr>
+<tr>  <td class="num">4</td>  <td><strong>BSE.NS</strong><div class="tiny muted">BSE Ltd. · Financial Services</div></td>  <td class="num" data-sort="4251.0">₹4,251.00</td>  <td class="num pos" data-sort="1.55"><strong>+1.55%</strong></td>  <td class="num pos" data-sort="8.81">+8.81%<div class="tiny muted">₹4,625.51</div></td>  <td class="num neg" data-sort="5.29">-5.29%<div class="tiny muted">₹4,026.12</div></td>  <td class="num" data-sort="1.67"><strong>1.67x</strong></td>  <td><code>atr(3.0x/1.8x)</code></td>  <td><span class="sig-tag">RS vs Nifty 21D: +14.7%</span><span class="sig-tag">3M mom: +31.4%</span><span class="sig-tag">RSI14: 62 (constructive)</span><span class="sig-tag">Near 52W high (-3.5%)</span></td></tr>
+<tr>  <td class="num">5</td>  <td><strong>ADANIENSOL.NS</strong><div class="tiny muted">Adani Energy Solutions Ltd. · Power</div></td>  <td class="num" data-sort="1258.0">₹1,258.00</td>  <td class="num pos" data-sort="1.5"><strong>+1.50%</strong></td>  <td class="num pos" data-sort="12.22">+12.22%<div class="tiny muted">₹1,411.73</div></td>  <td class="num neg" data-sort="7.33">-7.33%<div class="tiny muted">₹1,165.79</div></td>  <td class="num" data-sort="1.67"><strong>1.67x</strong></td>  <td><code>atr(3.0x/1.8x)</code></td>  <td><span class="sig-tag">1W move: -4.2%</span><span class="sig-tag">RSI14: 37 (oversold)</span><span class="sig-tag">Vol surge 1.8x</span></td></tr></tbody>    </table>  </div></div><div class="tab-panel " id="sug-3M">  <div class="table-wrap">    <table class="data-table sortable">      <thead><tr>        <th>#</th><th>Ticker</th><th class="num">Entry</th><th class="num">Pred Alpha</th>        <th class="num">Target Upside</th><th class="num">Max Downside</th><th class="num">R:R</th>        <th>Mode</th><th>Key Signals</th>      </tr></thead>      <tbody><tr>  <td class="num">1</td>  <td><strong>BOSCHLTD.NS</strong><div class="tiny muted">Bosch Ltd. · Automobile and Auto Components</div></td>  <td class="num" data-sort="2900.0">₹2,900.00</td>  <td class="num pos" data-sort="85.37"><strong>+85.37%</strong></td>  <td class="num pos" data-sort="40.0">+40.00%<div class="tiny muted">₹4,060.00</div></td>  <td class="num neg" data-sort="22.0">-22.00%<div class="tiny muted">₹2,262.00</div></td>  <td class="num" data-sort="1.82"><strong>1.82x</strong></td>  <td><code>atr(5.0x/3.0x)</code></td>  <td><span class="sig-tag">RSI14: 12 (oversold)</span><span class="sig-tag">Vol surge 5.7x</span></td></tr>
+<tr>  <td class="num">2</td>  <td><strong>TMCV.NS</strong><div class="tiny muted">Tata Motors Ltd. · Capital Goods</div></td>  <td class="num" data-sort="401.1">₹401.10</td>  <td class="num pos" data-sort="5.95"><strong>+5.95%</strong></td>  <td class="num pos" data-sort="16.93">+16.93%<div class="tiny muted">₹469.01</div></td>  <td class="num neg" data-sort="10.16">-10.16%<div class="tiny muted">₹360.35</div></td>  <td class="num" data-sort="1.67"><strong>1.67x</strong></td>  <td><code>atr(5.0x/3.0x)</code></td>  <td><span class="sig-tag">1W move: -4.4%</span><span class="sig-tag">RSI14: 41 (oversold)</span><span class="sig-tag">High delivery 50%</span></td></tr>
+<tr>  <td class="num">3</td>  <td><strong>BAJAJHLDNG.NS</strong><div class="tiny muted">Bajaj Holdings &amp; Investment Ltd. · Financial Services</div></td>  <td class="num" data-sort="11376.0">₹11,376.00</td>  <td class="num pos" data-sort="5.52"><strong>+5.52%</strong></td>  <td class="num pos" data-sort="17.65">+17.65%<div class="tiny muted">₹13,383.86</div></td>  <td class="num neg" data-sort="10.59">-10.59%<div class="tiny muted">₹10,171.28</div></td>  <td class="num" data-sort="1.67"><strong>1.67x</strong></td>  <td><code>atr(5.0x/3.0x)</code></td>  <td><span class="sig-tag">1W move: -2.6%</span><span class="sig-tag">RSI14: 45 (oversold)</span></td></tr>
+<tr>  <td class="num">4</td>  <td><strong>HCLTECH.NS</strong><div class="tiny muted">HCL Technologies Ltd. · Information Technology</div></td>  <td class="num" data-sort="1394.0">₹1,394.00</td>  <td class="num pos" data-sort="5.52"><strong>+5.52%</strong></td>  <td class="num pos" data-sort="16.43">+16.43%<div class="tiny muted">₹1,623.03</div></td>  <td class="num neg" data-sort="9.86">-9.86%<div class="tiny muted">₹1,256.55</div></td>  <td class="num" data-sort="1.67"><strong>1.67x</strong></td>  <td><code>atr(5.0x/3.0x)</code></td>  <td><span class="sig-tag">RS vs Nifty 21D: +3.1%</span><span class="sig-tag">3M mom: +9.7%</span><span class="sig-tag">RSI14: 43 (oversold)</span></td></tr>
+<tr>  <td class="num">5</td>  <td><strong>HAL.NS</strong><div class="tiny muted">Hindustan Aeronautics Ltd. · Capital Goods</div></td>  <td class="num" data-sort="5678.0">₹5,678.00</td>  <td class="num pos" data-sort="4.63"><strong>+4.63%</strong></td>  <td class="num pos" data-sort="12.85">+12.85%<div class="tiny muted">₹6,407.62</div></td>  <td class="num neg" data-sort="7.71">-7.71%<div class="tiny muted">₹5,240.23</div></td>  <td class="num" data-sort="1.67"><strong>1.67x</strong></td>  <td><code>atr(5.0x/3.0x)</code></td>  <td><span class="sig-tag">RS vs Nifty 21D: +17.1%</span><span class="sig-tag">3M mom: +18.3%</span><span class="sig-tag">RSI14: 69 (extended)</span><span class="sig-tag">Near 52W high (-1.5%)</span></td></tr></tbody>    </table>  </div></div>
+      <div class="muted tiny" style="margin-top:8px;">Tip: Click any column header to sort picks by Entry, Pred Alpha, Target, Downside, or R:R.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">Global Exchanges, Commodities &amp; Macro</h2>
+      <div class="tabs" id="macroFilter">
+        <button class="tab-btn active" data-group="ALL">All</button>
+        <button class="tab-btn" data-group="India">India</button>
+        <button class="tab-btn" data-group="Global">Global</button>
+        <button class="tab-btn" data-group="Commodities &amp; Macro">Commodities &amp; Macro</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table class="data-table compact" id="macroTable">
+          <thead><tr><th>Category</th><th>Instrument</th><th>Ticker</th><th>Last Date</th><th class="num">Close</th><th class="num">1D Chg</th><th class="num">5D Chg</th></tr></thead>
+          <tbody><tr data-group="India">  <td><span class="badge badge-neu">India</span></td>  <td><strong>Nifty 50</strong></td>  <td><code>^NSEI</code></td>  <td>2026-12-24</td>  <td class="num">25,280.40</td>  <td class="num neg"><strong>-0.96%</strong></td>  <td class="num neg">-1.48%</td></tr>
+<tr data-group="India">  <td><span class="badge badge-neu">India</span></td>  <td><strong>Sensex</strong></td>  <td><code>^BSESN</code></td>  <td>2026-12-24</td>  <td class="num">82,179.20</td>  <td class="num neg"><strong>-0.95%</strong></td>  <td class="num neg">-1.68%</td></tr>
+<tr data-group="India">  <td><span class="badge badge-neu">India</span></td>  <td><strong>India VIX</strong></td>  <td><code>^INDIAVIX</code></td>  <td>2026-12-24</td>  <td class="num">12.65</td>  <td class="num neg"><strong>-3.18%</strong></td>  <td class="num neg">-10.63%</td></tr>
+<tr data-group="India">  <td><span class="badge badge-neu">India</span></td>  <td><strong>Nifty Bank</strong></td>  <td><code>^NSEBANK</code></td>  <td>2026-12-24</td>  <td class="num">62,977.10</td>  <td class="num neg"><strong>-0.02%</strong></td>  <td class="num neg">-0.95%</td></tr>
+<tr data-group="India">  <td><span class="badge badge-neu">India</span></td>  <td><strong>Nifty IT</strong></td>  <td><code>^CNXIT</code></td>  <td>2026-12-24</td>  <td class="num">31,582.50</td>  <td class="num neg"><strong>-2.38%</strong></td>  <td class="num neg">-2.09%</td></tr>
+<tr data-group="Global">  <td><span class="badge badge-neu">Global</span></td>  <td><strong>S&amp;P 500</strong></td>  <td><code>^GSPC</code></td>  <td>2026-12-23</td>  <td class="num">7,378.44</td>  <td class="num pos"><strong>+0.82%</strong></td>  <td class="num pos">+5.80%</td></tr>
+<tr data-group="Global">  <td><span class="badge badge-neu">Global</span></td>  <td><strong>Nasdaq Composite</strong></td>  <td><code>^IXIC</code></td>  <td>2026-12-23</td>  <td class="num">25,028.96</td>  <td class="num pos"><strong>+1.14%</strong></td>  <td class="num pos">+6.74%</td></tr>
+<tr data-group="Global">  <td><span class="badge badge-neu">Global</span></td>  <td><strong>Dow Jones</strong></td>  <td><code>^DJI</code></td>  <td>2026-12-23</td>  <td class="num">50,106.46</td>  <td class="num pos"><strong>+0.65%</strong></td>  <td class="num pos">+4.57%</td></tr>
+<tr data-group="Global">  <td><span class="badge badge-neu">Global</span></td>  <td><strong>CBOE VIX</strong></td>  <td><code>^VIX</code></td>  <td>2026-12-24</td>  <td class="num">15.57</td>  <td class="num neg"><strong>-0.70%</strong></td>  <td class="num neg">-23.60%</td></tr>
+<tr data-group="Global">  <td><span class="badge badge-neu">Global</span></td>  <td><strong>FTSE 100</strong></td>  <td><code>^FTSE</code></td>  <td>2026-12-24</td>  <td class="num">10,946.32</td>  <td class="num pos"><strong>+0.36%</strong></td>  <td class="num pos">+3.30%</td></tr>
+<tr data-group="Global">  <td><span class="badge badge-neu">Global</span></td>  <td><strong>DAX</strong></td>  <td><code>^GDAXI</code></td>  <td>2026-12-23</td>  <td class="num">26,305.62</td>  <td class="num pos"><strong>+1.41%</strong></td>  <td class="num pos">+5.97%</td></tr>
+<tr data-group="Global">  <td><span class="badge badge-neu">Global</span></td>  <td><strong>Nikkei 225</strong></td>  <td><code>^N225</code></td>  <td>2026-12-24</td>  <td class="num">60,615.39</td>  <td class="num pos"><strong>+0.70%</strong></td>  <td class="num pos">+1.42%</td></tr>
+<tr data-group="Global">  <td><span class="badge badge-neu">Global</span></td>  <td><strong>Hang Seng</strong></td>  <td><code>^HSI</code></td>  <td>2026-12-24</td>  <td class="num">22,697.41</td>  <td class="num pos"><strong>+0.46%</strong></td>  <td class="num pos">+3.77%</td></tr>
+<tr data-group="Global">  <td><span class="badge badge-neu">Global</span></td>  <td><strong>KOSPI</strong></td>  <td><code>^KS11</code></td>  <td>2026-12-24</td>  <td class="num">5,246.43</td>  <td class="num pos"><strong>+0.44%</strong></td>  <td class="num pos">+1.80%</td></tr>
+<tr data-group="Commodities &amp; Macro">  <td><span class="badge badge-neu">Commodities &amp; Macro</span></td>  <td><strong>Brent Crude</strong></td>  <td><code>BZ=F</code></td>  <td>2026-12-24</td>  <td class="num">87.85</td>  <td class="num neg"><strong>-3.09%</strong></td>  <td class="num neg">-2.02%</td></tr>
+<tr data-group="Commodities &amp; Macro">  <td><span class="badge badge-neu">Commodities &amp; Macro</span></td>  <td><strong>WTI Crude</strong></td>  <td><code>CL=F</code></td>  <td>2026-12-24</td>  <td class="num">80.59</td>  <td class="num neg"><strong>-0.86%</strong></td>  <td class="num neg">-1.13%</td></tr>
+<tr data-group="Commodities &amp; Macro">  <td><span class="badge badge-neu">Commodities &amp; Macro</span></td>  <td><strong>Gold</strong></td>  <td><code>GC=F</code></td>  <td>2026-12-24</td>  <td class="num">3,654.40</td>  <td class="num pos"><strong>+0.99%</strong></td>  <td class="num neg">-2.15%</td></tr>
+<tr data-group="Commodities &amp; Macro">  <td><span class="badge badge-neu">Commodities &amp; Macro</span></td>  <td><strong>Silver</strong></td>  <td><code>SI=F</code></td>  <td>2026-12-24</td>  <td class="num">42.62</td>  <td class="num pos"><strong>+2.81%</strong></td>  <td class="num neg">-1.61%</td></tr>
+<tr data-group="Commodities &amp; Macro">  <td><span class="badge badge-neu">Commodities &amp; Macro</span></td>  <td><strong>USD/INR</strong></td>  <td><code>INR=X</code></td>  <td>2026-12-24</td>  <td class="num">92.92</td>  <td class="num pos"><strong>+0.19%</strong></td>  <td class="num pos">+0.90%</td></tr>
+<tr data-group="Commodities &amp; Macro">  <td><span class="badge badge-neu">Commodities &amp; Macro</span></td>  <td><strong>US Dollar Index</strong></td>  <td><code>DX-Y.NYB</code></td>  <td>2026-12-24</td>  <td class="num">106.21</td>  <td class="num neg"><strong>-0.15%</strong></td>  <td class="num pos">+0.15%</td></tr>
+<tr data-group="Commodities &amp; Macro">  <td><span class="badge badge-neu">Commodities &amp; Macro</span></td>  <td><strong>US 10Y Yield</strong></td>  <td><code>^TNX</code></td>  <td>2026-12-23</td>  <td class="num">5.03</td>  <td class="num pos"><strong>+0.34%</strong></td>  <td class="num pos">+2.72%</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">Walk-Forward Baseline &amp; Threshold Calibration Heatmap</h2>
+      <span class="muted small">Out-of-sample reference (conservative stop-first tie-break)</span>
+    </div>
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="card">
+        <h3>Index Walk-Forward Baseline (250 Days)</h3>
+        <div class="table-wrap"><table class="data-table compact">
+          <thead><tr><th>Index</th><th>Model</th><th class="num">Days</th><th class="num">Dir%</th><th class="num">Always-Up</th><th class="num">MAE</th><th class="num">RMSE</th><th class="num">Band%</th></tr></thead>
+          <tbody><tr><td>Nifty 50</td><td><code>base_ensemble_v1</code></td><td class="num">250</td><td class="num">53.6%</td><td class="num muted">49.6%</td><td class="num">0.686%</td><td class="num">0.903%</td><td class="num">70.0%</td></tr><tr><td>Nifty 50</td><td><code>challenger_linear_v1</code></td><td class="num">250</td><td class="num">56.0%</td><td class="num muted">49.6%</td><td class="num">0.693%</td><td class="num">0.909%</td><td class="num">76.4%</td></tr><tr><td>Sensex</td><td><code>base_ensemble_v1</code></td><td class="num">250</td><td class="num">55.6%</td><td class="num muted">48.0%</td><td class="num">0.706%</td><td class="num">0.921%</td><td class="num">69.6%</td></tr><tr><td>Sensex</td><td><code>challenger_linear_v1</code></td><td class="num">250</td><td class="num">55.2%</td><td class="num muted">48.0%</td><td class="num">0.719%</td><td class="num">0.938%</td><td class="num">73.6%</td></tr></tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>Nifty 100 Purged Stock Baseline (240 Dates)</h3>
+        <div class="table-wrap"><table class="data-table compact">
+          <thead><tr><th>Horizon</th><th>Model</th><th class="num">Dates</th><th class="num">Rank IC</th><th class="num">Avg Ret</th><th class="num">Alpha</th><th class="num">Win%</th></tr></thead>
+          <tbody><tr><td><strong>1W</strong> (5d)</td><td><code>stock_ensemble_v1</code></td><td class="num">240</td><td class="num">+0.0259</td><td class="num pos">+0.36%</td><td class="num pos"><strong>+0.38%</strong></td><td class="num">50.7%</td></tr><tr><td><strong>1W</strong> (5d)</td><td><code>stock_linear_v1</code></td><td class="num">240</td><td class="num">+0.0205</td><td class="num pos">+0.04%</td><td class="num pos"><strong>+0.06%</strong></td><td class="num">47.5%</td></tr><tr><td><strong>1M</strong> (21d)</td><td><code>stock_ensemble_v1</code></td><td class="num">240</td><td class="num">+0.0459</td><td class="num pos">+1.01%</td><td class="num pos"><strong>+0.96%</strong></td><td class="num">51.6%</td></tr><tr><td><strong>1M</strong> (21d)</td><td><code>stock_linear_v1</code></td><td class="num">240</td><td class="num">+0.0479</td><td class="num pos">+0.80%</td><td class="num pos"><strong>+0.75%</strong></td><td class="num">49.4%</td></tr><tr><td><strong>3M</strong> (63d)</td><td><code>stock_ensemble_v1</code></td><td class="num">240</td><td class="num">+0.0642</td><td class="num pos">+1.88%</td><td class="num pos"><strong>+3.34%</strong></td><td class="num">50.6%</td></tr><tr><td><strong>3M</strong> (63d)</td><td><code>stock_linear_v1</code></td><td class="num">240</td><td class="num">+0.0631</td><td class="num pos">+0.55%</td><td class="num pos"><strong>+2.01%</strong></td><td class="num">46.9%</td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="cal-box">  <h3>1W Horizon</h3>  <div class="table-wrap"><table class="data-table compact">    <thead><tr><th class="num">Up</th><th class="num">Down</th><th class="num">R:R</th><th class="num">Tgt%</th><th class="num">Stop%</th><th class="num">Win%</th><th class="num">Avg</th><th class="num">PF</th></tr></thead>    <tbody><tr>  <td class="num pos">+2.0%</td>  <td class="num neg">-1.5%</td>  <td class="num">1.33x</td>  <td class="num">28.2%</td>  <td class="num">70.1%</td>  <td class="num">29.4%</td>  <td class="num neg">-0.48%</td>  <td class="num" style="background:rgba(239,68,68,0.14);color:var(--neg-ink);">0.54</td></tr><tr>  <td class="num pos">+3.0%</td>  <td class="num neg">-2.0%</td>  <td class="num">1.50x</td>  <td class="num">31.0%</td>  <td class="num">63.7%</td>  <td class="num">34.2%</td>  <td class="num neg">-0.32%</td>  <td class="num" style="background:rgba(239,68,68,0.14);color:var(--neg-ink);">0.75</td></tr><tr>  <td class="num pos">+4.0%</td>  <td class="num neg">-2.5%</td>  <td class="num">1.60x</td>  <td class="num">28.7%</td>  <td class="num">57.7%</td>  <td class="num">37.9%</td>  <td class="num neg">-0.21%</td>  <td class="num" style="background:rgba(245,158,11,0.14);color:var(--warn-ink);">0.86</td></tr><tr>  <td class="num pos">+5.0%</td>  <td class="num neg">-2.5%</td>  <td class="num">2.00x</td>  <td class="num">22.7%</td>  <td class="num">57.7%</td>  <td class="num">37.4%</td>  <td class="num neg">-0.08%</td>  <td class="num" style="background:rgba(245,158,11,0.14);color:var(--warn-ink);">0.94</td></tr></tbody>  </table></div></div><div class="cal-box">  <h3>1M Horizon</h3>  <div class="table-wrap"><table class="data-table compact">    <thead><tr><th class="num">Up</th><th class="num">Down</th><th class="num">R:R</th><th class="num">Tgt%</th><th class="num">Stop%</th><th class="num">Win%</th><th class="num">Avg</th><th class="num">PF</th></tr></thead>    <tbody><tr>  <td class="num pos">+5.0%</td>  <td class="num neg">-3.0%</td>  <td class="num">1.67x</td>  <td class="num">22.4%</td>  <td class="num">77.1%</td>  <td class="num">22.9%</td>  <td class="num neg">-1.18%</td>  <td class="num" style="background:rgba(239,68,68,0.14);color:var(--neg-ink);">0.49</td></tr><tr>  <td class="num pos">+7.0%</td>  <td class="num neg">-4.0%</td>  <td class="num">1.75x</td>  <td class="num">25.3%</td>  <td class="num">69.8%</td>  <td class="num">28.6%</td>  <td class="num neg">-0.97%</td>  <td class="num" style="background:rgba(239,68,68,0.14);color:var(--neg-ink);">0.66</td></tr><tr>  <td class="num pos">+9.0%</td>  <td class="num neg">-5.0%</td>  <td class="num">1.80x</td>  <td class="num">25.3%</td>  <td class="num">61.9%</td>  <td class="num">32.6%</td>  <td class="num neg">-0.69%</td>  <td class="num" style="background:rgba(239,68,68,0.14);color:var(--neg-ink);">0.78</td></tr><tr>  <td class="num pos">+12.0%</td>  <td class="num neg">-6.0%</td>  <td class="num">2.00x</td>  <td class="num">20.8%</td>  <td class="num">53.8%</td>  <td class="num">37.1%</td>  <td class="num neg">-0.26%</td>  <td class="num" style="background:rgba(245,158,11,0.14);color:var(--warn-ink);">0.93</td></tr></tbody>  </table></div></div><div class="cal-box">  <h3>3M Horizon</h3>  <div class="table-wrap"><table class="data-table compact">    <thead><tr><th class="num">Up</th><th class="num">Down</th><th class="num">R:R</th><th class="num">Tgt%</th><th class="num">Stop%</th><th class="num">Win%</th><th class="num">Avg</th><th class="num">PF</th></tr></thead>    <tbody><tr>  <td class="num pos">+10.0%</td>  <td class="num neg">-6.0%</td>  <td class="num">1.67x</td>  <td class="num">24.1%</td>  <td class="num">75.2%</td>  <td class="num">24.5%</td>  <td class="num neg">-2.10%</td>  <td class="num" style="background:rgba(239,68,68,0.14);color:var(--neg-ink);">0.54</td></tr><tr>  <td class="num pos">+14.0%</td>  <td class="num neg">-7.0%</td>  <td class="num">2.00x</td>  <td class="num">23.1%</td>  <td class="num">71.5%</td>  <td class="num">27.1%</td>  <td class="num neg">-1.65%</td>  <td class="num" style="background:rgba(239,68,68,0.14);color:var(--neg-ink);">0.67</td></tr><tr>  <td class="num pos">+18.0%</td>  <td class="num neg">-9.0%</td>  <td class="num">2.00x</td>  <td class="num">20.8%</td>  <td class="num">61.3%</td>  <td class="num">33.5%</td>  <td class="num neg">-1.15%</td>  <td class="num" style="background:rgba(245,158,11,0.14);color:var(--warn-ink);">0.80</td></tr><tr>  <td class="num pos">+22.0%</td>  <td class="num neg">-10.0%</td>  <td class="num">2.20x</td>  <td class="num">17.2%</td>  <td class="num">56.4%</td>  <td class="num">36.0%</td>  <td class="num neg">-0.86%</td>  <td class="num" style="background:rgba(245,158,11,0.14);color:var(--warn-ink);">0.86</td></tr></tbody>  </table></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid-2">
+      <div class="card">
+        <h3>Data Source Health</h3>
+        <ul class="decision-list">
+          <li><strong>DB Snapshot:</strong> Latest <code>2026-12-24</code> · 121 symbols · 147497 total rows</li>
+          <li><strong>Macro / Commodities:</strong> 21/21 Yahoo Finance (Stooq recovered: 0)</li>
+          <li><strong>Equities &amp; Bhavcopy:</strong> 100/100 Nifty 100 · Delivery rows updated: 1400</li>
+          <li><strong>Failures:</strong> <code>None</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Governance Log &amp; Adopt / Ditch Commands</h3>
+        <ul class="decision-list"><li><code>2026-12-22</code> <span class="badge badge-neu">KEEP TESTING</span> <strong>feature:include_delivery_pct</strong> — Initial baseline — accumulating NSE Bhavcopy delivery history during parallel run</li></ul>
+        <pre class="cmd-box"># Lock in upside/downside thresholds:
+.venv/bin/python cli.py decide --type threshold --key 1M --action ADOPT --params '{"upside_pct": 8.0, "downside_pct": 4.0}' --rationale "Parallel-run tuning"
+
+# Promote or ditch a challenger model:
+.venv/bin/python cli.py decide --type index_model --key challenger_linear_v1 --action ADOPT --rationale "Higher live dir accuracy"</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Research and parallel-run evaluation dashboard only — not SEBI-registered investment advice. Self-contained offline HTML generated by <code>src/html_report.py</code>.
+  </footer>
+</div>
+
+<script>
+(function() {
+  // Theme toggle
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  const saved = localStorage.getItem('imf_theme');
+  if (saved === 'dark' || saved === 'light') {
+    root.setAttribute('data-theme', saved);
+  }
+  function syncBtn() {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+  }
+  syncBtn();
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('imf_theme', next);
+    syncBtn();
+  });
+
+  // Suggestion tabs
+  document.querySelectorAll('#sugTabs .tab-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#sugTabs .tab-btn').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      b.classList.add('active');
+      const target = document.getElementById(b.dataset.target);
+      if (target) target.classList.add('active');
+    });
+  });
+
+  // Tracked picks horizon filter
+  document.querySelectorAll('#trackedFilter .tab-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#trackedFilter .tab-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      const f = b.dataset.filter;
+      document.querySelectorAll('#trackedTable tbody tr').forEach(tr => {
+        tr.style.display = (f === 'ALL' || tr.dataset.horizon === f) ? '' : 'none';
+      });
+    });
+  });
+
+  // Macro category filter
+  document.querySelectorAll('#macroFilter .tab-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#macroFilter .tab-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      const g = b.dataset.group;
+      document.querySelectorAll('#macroTable tbody tr').forEach(tr => {
+        tr.style.display = (g === 'ALL' || tr.dataset.group === g) ? '' : 'none';
+      });
+    });
+  });
+
+  // Sortable tables
+  document.querySelectorAll('table.sortable').forEach(table => {
+    const headers = table.querySelectorAll('thead th');
+    headers.forEach((th, idx) => {
+      th.addEventListener('click', () => {
+        const tbody = table.querySelector('tbody');
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        const asc = th.dataset.asc !== '1';
+        headers.forEach(h => delete h.dataset.asc);
+        th.dataset.asc = asc ? '1' : '0';
+        rows.sort((a, b) => {
+          const ac = a.children[idx], bc = b.children[idx];
+          if (!ac || !bc) return 0;
+          const av = ac.dataset.sort ?? ac.textContent.trim();
+          const bv = bc.dataset.sort ?? bc.textContent.trim();
+          const an = parseFloat(String(av).replace(/[₹,%+x]/g, ''));
+          const bn = parseFloat(String(bv).replace(/[₹,%+x]/g, ''));
+          if (!isNaN(an) && !isNaN(bn)) return asc ? an - bn : bn - an;
+          return asc ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
+        });
+        rows.forEach(r => tbody.appendChild(r));
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

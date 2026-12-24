@@ -1,0 +1,112 @@
+{
+  "trained_at": "2026-12-22T23:16:28",
+  "indices": {
+    "^NSEI": {
+      "name": "Nifty 50",
+      "n_train_rows": 1195,
+      "n_features": 85,
+      "base_ensemble_v1": {
+        "n_obs": 250,
+        "directional_accuracy_pct": 53.6,
+        "baseline_always_up_pct": 49.6,
+        "mae_pct": 0.686,
+        "rmse_pct": 0.903,
+        "range_hit_rate_pct": 70.0
+      },
+      "challenger_linear_v1": {
+        "n_obs": 250,
+        "directional_accuracy_pct": 56.0,
+        "baseline_always_up_pct": 49.6,
+        "mae_pct": 0.693,
+        "rmse_pct": 0.909,
+        "range_hit_rate_pct": 76.4
+      }
+    },
+    "^BSESN": {
+      "name": "Sensex",
+      "n_train_rows": 1193,
+      "n_features": 85,
+      "base_ensemble_v1": {
+        "n_obs": 250,
+        "directional_accuracy_pct": 55.6,
+        "baseline_always_up_pct": 48.0,
+        "mae_pct": 0.706,
+        "rmse_pct": 0.921,
+        "range_hit_rate_pct": 69.6
+      },
+      "challenger_linear_v1": {
+        "n_obs": 250,
+        "directional_accuracy_pct": 55.2,
+        "baseline_always_up_pct": 48.0,
+        "mae_pct": 0.719,
+        "rmse_pct": 0.938,
+        "range_hit_rate_pct": 73.6
+      }
+    }
+  },
+  "stocks": {
+    "1W": {
+      "horizon_days": 5,
+      "n_train_rows": 113531,
+      "n_features": 28,
+      "stock_ensemble_v1": {
+        "n_obs": 23708,
+        "n_eval_dates": 240,
+        "rank_ic": 0.0259,
+        "top_n_avg_ret_pct": 0.36,
+        "top_n_avg_alpha_pct": 0.38,
+        "top_n_win_rate_pct": 50.7
+      },
+      "stock_linear_v1": {
+        "n_obs": 23708,
+        "n_eval_dates": 240,
+        "rank_ic": 0.0205,
+        "top_n_avg_ret_pct": 0.04,
+        "top_n_avg_alpha_pct": 0.06,
+        "top_n_win_rate_pct": 47.5
+      }
+    },
+    "1M": {
+      "horizon_days": 21,
+      "n_train_rows": 111947,
+      "n_features": 28,
+      "stock_ensemble_v1": {
+        "n_obs": 23676,
+        "n_eval_dates": 240,
+        "rank_ic": 0.0459,
+        "top_n_avg_ret_pct": 1.01,
+        "top_n_avg_alpha_pct": 0.96,
+        "top_n_win_rate_pct": 51.6
+      },
+      "stock_linear_v1": {
+        "n_obs": 23676,
+        "n_eval_dates": 240,
+        "rank_ic": 0.0479,
+        "top_n_avg_ret_pct": 0.8,
+        "top_n_avg_alpha_pct": 0.75,
+        "top_n_win_rate_pct": 49.4
+      }
+    },
+    "3M": {
+      "horizon_days": 63,
+      "n_train_rows": 107789,
+      "n_features": 28,
+      "stock_ensemble_v1": {
+        "n_obs": 23592,
+        "n_eval_dates": 240,
+        "rank_ic": 0.0642,
+        "top_n_avg_ret_pct": 1.88,
+        "top_n_avg_alpha_pct": 3.34,
+        "top_n_win_rate_pct": 50.6
+      },
+      "stock_linear_v1": {
+        "n_obs": 23592,
+        "n_eval_dates": 240,
+        "rank_ic": 0.0631,
+        "top_n_avg_ret_pct": 0.55,
+        "top_n_avg_alpha_pct": 2.01,
+        "top_n_win_rate_pct": 46.9
+      }
+    }
+  }
+}
