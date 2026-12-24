@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-24T12:52:23+00:00",
+  "exported_at": "2026-12-24T13:17:42+00:00",
   "tables": {
     "index_forecasts": [
       {
@@ -79,13 +79,13 @@
         "role": "champion",
         "last_close": 25280.4,
         "pred_direction": "NEUTRAL",
-        "prob_up": 0.4952,
-        "pred_return_pct": 0.089,
-        "pred_low_pct": -1.056,
-        "pred_high_pct": 1.235,
-        "confidence": 1.0,
-        "top_drivers_json": "[{\"feature\": \"tgt_bb_pctb\", \"contribution\": -0.1915, \"value\": -0.057}, {\"feature\": \"vix_ret_5d\", \"contribution\": 0.1224, \"value\": -23.602}, {\"feature\": \"tgt_close_pos\", \"contribution\": -0.0994, \"value\": 0.113}, {\"feature\": \"breadth_median_ret_5d\", \"contribution\": 0.0989, \"value\": -1.731}, {\"feature\": \"tgt_ret_1d\", \"contribution\": 0.0911, \"value\": -0.962}]",
-        "created_at": "2026-12-24T12:46:29+00:00"
+        "prob_up": 0.4834,
+        "pred_return_pct": 0.05,
+        "pred_low_pct": -1.094,
+        "pred_high_pct": 1.194,
+        "confidence": 3.3,
+        "top_drivers_json": "[{\"feature\": \"tgt_bb_pctb\", \"contribution\": -0.1959, \"value\": -0.057}, {\"feature\": \"vix_ret_5d\", \"contribution\": 0.1258, \"value\": -23.602}, {\"feature\": \"breadth_median_ret_5d\", \"contribution\": 0.098, \"value\": -1.731}, {\"feature\": \"tgt_close_pos\", \"contribution\": -0.0973, \"value\": 0.113}, {\"feature\": \"tgt_ret_1d\", \"contribution\": 0.0921, \"value\": -0.962}]",
+        "created_at": "2026-12-24T13:17:32+00:00"
       },
       {
         "id": 6,
@@ -96,13 +96,13 @@
         "role": "challenger",
         "last_close": 25280.4,
         "pred_direction": "BEARISH",
-        "prob_up": 0.3713,
-        "pred_return_pct": -0.079,
-        "pred_low_pct": -1.231,
-        "pred_high_pct": 1.074,
-        "confidence": 25.7,
-        "top_drivers_json": "[{\"feature\": \"tgt_bb_pctb\", \"contribution\": -0.1915, \"value\": -0.057}, {\"feature\": \"vix_ret_5d\", \"contribution\": 0.1224, \"value\": -23.602}, {\"feature\": \"tgt_close_pos\", \"contribution\": -0.0994, \"value\": 0.113}, {\"feature\": \"breadth_median_ret_5d\", \"contribution\": 0.0989, \"value\": -1.731}, {\"feature\": \"tgt_ret_1d\", \"contribution\": 0.0911, \"value\": -0.962}]",
-        "created_at": "2026-12-24T12:46:29+00:00"
+        "prob_up": 0.387,
+        "pred_return_pct": -0.105,
+        "pred_low_pct": -1.258,
+        "pred_high_pct": 1.048,
+        "confidence": 22.6,
+        "top_drivers_json": "[{\"feature\": \"tgt_bb_pctb\", \"contribution\": -0.1959, \"value\": -0.057}, {\"feature\": \"vix_ret_5d\", \"contribution\": 0.1258, \"value\": -23.602}, {\"feature\": \"breadth_median_ret_5d\", \"contribution\": 0.098, \"value\": -1.731}, {\"feature\": \"tgt_close_pos\", \"contribution\": -0.0973, \"value\": 0.113}, {\"feature\": \"tgt_ret_1d\", \"contribution\": 0.0921, \"value\": -0.962}]",
+        "created_at": "2026-12-24T13:17:32+00:00"
       },
       {
         "id": 7,
@@ -111,15 +111,15 @@
         "symbol": "^BSESN",
         "model_version": "base_ensemble_v1",
         "role": "champion",
-        "last_close": 82179.2,
+        "last_close": 82141.19,
         "pred_direction": "NEUTRAL",
-        "prob_up": 0.4737,
-        "pred_return_pct": 0.048,
-        "pred_low_pct": -1.121,
-        "pred_high_pct": 1.216,
-        "confidence": 5.3,
-        "top_drivers_json": "[{\"feature\": \"tgt_bb_pctb\", \"contribution\": -0.1503, \"value\": -0.066}, {\"feature\": \"vix_ret_5d\", \"contribution\": 0.1407, \"value\": -23.602}, {\"feature\": \"tgt_close_pos\", \"contribution\": -0.1107, \"value\": 0.086}, {\"feature\": \"breadth_median_ret_5d\", \"contribution\": 0.1038, \"value\": -1.731}, {\"feature\": \"tgt_ret_10d\", \"contribution\": 0.0798, \"value\": -1.981}]",
-        "created_at": "2026-12-24T12:46:29+00:00"
+        "prob_up": 0.4875,
+        "pred_return_pct": 0.054,
+        "pred_low_pct": -1.118,
+        "pred_high_pct": 1.226,
+        "confidence": 2.5,
+        "top_drivers_json": "[{\"feature\": \"tgt_bb_pctb\", \"contribution\": -0.1585, \"value\": -0.074}, {\"feature\": \"vix_ret_5d\", \"contribution\": 0.1434, \"value\": -23.602}, {\"feature\": \"tgt_close_pos\", \"contribution\": -0.1202, \"value\": 0.043}, {\"feature\": \"breadth_median_ret_5d\", \"contribution\": 0.1031, \"value\": -1.731}, {\"feature\": \"tgt_ret_10d\", \"contribution\": 0.0805, \"value\": -2.026}]",
+        "created_at": "2026-12-24T13:17:32+00:00"
       },
       {
         "id": 8,
@@ -128,15 +128,15 @@
         "symbol": "^BSESN",
         "model_version": "challenger_linear_v1",
         "role": "challenger",
-        "last_close": 82179.2,
+        "last_close": 82141.19,
         "pred_direction": "NEUTRAL",
-        "prob_up": 0.4611,
-        "pred_return_pct": -0.084,
-        "pred_low_pct": -1.272,
-        "pred_high_pct": 1.104,
-        "confidence": 7.8,
-        "top_drivers_json": "[{\"feature\": \"tgt_bb_pctb\", \"contribution\": -0.1503, \"value\": -0.066}, {\"feature\": \"vix_ret_5d\", \"contribution\": 0.1407, \"value\": -23.602}, {\"feature\": \"tgt_close_pos\", \"contribution\": -0.1107, \"value\": 0.086}, {\"feature\": \"breadth_median_ret_5d\", \"contribution\": 0.1038, \"value\": -1.731}, {\"feature\": \"tgt_ret_10d\", \"contribution\": 0.0798, \"value\": -1.981}]",
-        "created_at": "2026-12-24T12:46:29+00:00"
+        "prob_up": 0.4733,
+        "pred_return_pct": -0.12,
+        "pred_low_pct": -1.309,
+        "pred_high_pct": 1.069,
+        "confidence": 5.3,
+        "top_drivers_json": "[{\"feature\": \"tgt_bb_pctb\", \"contribution\": -0.1585, \"value\": -0.074}, {\"feature\": \"vix_ret_5d\", \"contribution\": 0.1434, \"value\": -23.602}, {\"feature\": \"tgt_close_pos\", \"contribution\": -0.1202, \"value\": 0.043}, {\"feature\": \"breadth_median_ret_5d\", \"contribution\": 0.1031, \"value\": -1.731}, {\"feature\": \"tgt_ret_10d\", \"contribution\": 0.0805, \"value\": -2.026}]",
+        "created_at": "2026-12-24T13:17:32+00:00"
       }
     ],
     "stock_suggestions": [
@@ -507,13 +507,13 @@
         "horizon_days": 5,
         "model_version": "stock_ensemble_v1",
         "role": "champion",
-        "rank": 1,
+        "rank": 2,
         "symbol": "ADANIGREEN.NS",
         "company_name": "Adani Green Energy Ltd.",
         "sector": "Power",
         "entry_price": 1072.2,
-        "pred_return_pct": 0.68,
-        "score": 0.677,
+        "pred_return_pct": 0.67,
+        "score": 0.671,
         "atr_pct": 3.73,
         "target_upside_pct": 5.59,
         "max_downside_pct": 3.73,
@@ -522,7 +522,7 @@
         "risk_reward": 1.5,
         "threshold_mode": "atr(1.5x/1.0x)",
         "signals_json": "[\"1W move: -3.6%\", \"RSI14: 26 (oversold)\"]",
-        "created_at": "2026-12-24T12:46:31+00:00"
+        "created_at": "2026-12-24T13:17:40+00:00"
       },
       {
         "id": 17,
@@ -531,13 +531,13 @@
         "horizon_days": 5,
         "model_version": "stock_ensemble_v1",
         "role": "champion",
-        "rank": 2,
+        "rank": 3,
         "symbol": "TECHM.NS",
         "company_name": "Tech Mahindra Ltd.",
         "sector": "Information Technology",
         "entry_price": 890.7,
-        "pred_return_pct": 0.45,
-        "score": 0.449,
+        "pred_return_pct": 0.38,
+        "score": 0.383,
         "atr_pct": 3.23,
         "target_upside_pct": 4.84,
         "max_downside_pct": 3.23,
@@ -546,7 +546,7 @@
         "risk_reward": 1.5,
         "threshold_mode": "atr(1.5x/1.0x)",
         "signals_json": "[\"3M mom: +14.8%\", \"RSI14: 42 (oversold)\", \"Near 52W high (-7.5%)\"]",
-        "created_at": "2026-12-24T12:46:31+00:00"
+        "created_at": "2026-12-24T13:17:40+00:00"
       },
       {
         "id": 18,
@@ -584,8 +584,8 @@
         "company_name": "Adani Energy Solutions Ltd.",
         "sector": "Power",
         "entry_price": 1258.0,
-        "pred_return_pct": 0.38,
-        "score": 0.379,
+        "pred_return_pct": 0.36,
+        "score": 0.363,
         "atr_pct": 4.07,
         "target_upside_pct": 6.11,
         "max_downside_pct": 4.07,
@@ -594,7 +594,7 @@
         "risk_reward": 1.5,
         "threshold_mode": "atr(1.5x/1.0x)",
         "signals_json": "[\"1W move: -4.2%\", \"RSI14: 37 (oversold)\", \"Vol surge 1.8x\"]",
-        "created_at": "2026-12-24T12:46:31+00:00"
+        "created_at": "2026-12-24T13:17:40+00:00"
       },
       {
         "id": 20,
@@ -651,13 +651,13 @@
         "horizon_days": 21,
         "model_version": "stock_ensemble_v1",
         "role": "champion",
-        "rank": 2,
+        "rank": 1,
         "symbol": "BAJAJHLDNG.NS",
         "company_name": "Bajaj Holdings & Investment Ltd.",
         "sector": "Financial Services",
         "entry_price": 11376.0,
-        "pred_return_pct": 1.98,
-        "score": 1.977,
+        "pred_return_pct": 2.0,
+        "score": 1.999,
         "atr_pct": 3.53,
         "target_upside_pct": 10.59,
         "max_downside_pct": 6.35,
@@ -666,7 +666,7 @@
         "risk_reward": 1.67,
         "threshold_mode": "atr(3.0x/1.8x)",
         "signals_json": "[\"1W move: -2.6%\", \"RSI14: 45 (oversold)\"]",
-        "created_at": "2026-12-24T12:46:31+00:00"
+        "created_at": "2026-12-24T13:17:40+00:00"
       },
       {
         "id": 23,
@@ -675,13 +675,13 @@
         "horizon_days": 21,
         "model_version": "stock_ensemble_v1",
         "role": "champion",
-        "rank": 3,
+        "rank": 2,
         "symbol": "HAL.NS",
         "company_name": "Hindustan Aeronautics Ltd.",
         "sector": "Capital Goods",
         "entry_price": 5678.0,
-        "pred_return_pct": 1.72,
-        "score": 1.715,
+        "pred_return_pct": 1.88,
+        "score": 1.876,
         "atr_pct": 2.57,
         "target_upside_pct": 7.71,
         "max_downside_pct": 4.63,
@@ -690,7 +690,7 @@
         "risk_reward": 1.67,
         "threshold_mode": "atr(3.0x/1.8x)",
         "signals_json": "[\"RS vs Nifty 21D: +17.1%\", \"3M mom: +18.3%\", \"RSI14: 69 (extended)\", \"Near 52W high (-1.5%)\"]",
-        "created_at": "2026-12-24T12:46:31+00:00"
+        "created_at": "2026-12-24T13:17:40+00:00"
       },
       {
         "id": 24,
@@ -699,13 +699,13 @@
         "horizon_days": 21,
         "model_version": "stock_ensemble_v1",
         "role": "champion",
-        "rank": 4,
+        "rank": 5,
         "symbol": "BSE.NS",
         "company_name": "BSE Ltd.",
         "sector": "Financial Services",
         "entry_price": 4251.0,
-        "pred_return_pct": 1.55,
-        "score": 1.554,
+        "pred_return_pct": 1.5,
+        "score": 1.504,
         "atr_pct": 2.94,
         "target_upside_pct": 8.81,
         "max_downside_pct": 5.29,
@@ -714,7 +714,7 @@
         "risk_reward": 1.67,
         "threshold_mode": "atr(3.0x/1.8x)",
         "signals_json": "[\"RS vs Nifty 21D: +14.7%\", \"3M mom: +31.4%\", \"RSI14: 62 (constructive)\", \"Near 52W high (-3.5%)\"]",
-        "created_at": "2026-12-24T12:46:31+00:00"
+        "created_at": "2026-12-24T13:17:40+00:00"
       },
       {
         "id": 25,
@@ -723,13 +723,13 @@
         "horizon_days": 21,
         "model_version": "stock_ensemble_v1",
         "role": "champion",
-        "rank": 5,
+        "rank": 3,
         "symbol": "ADANIENSOL.NS",
         "company_name": "Adani Energy Solutions Ltd.",
         "sector": "Power",
         "entry_price": 1258.0,
-        "pred_return_pct": 1.5,
-        "score": 1.496,
+        "pred_return_pct": 1.63,
+        "score": 1.625,
         "atr_pct": 4.07,
         "target_upside_pct": 12.22,
         "max_downside_pct": 7.33,
@@ -738,7 +738,7 @@
         "risk_reward": 1.67,
         "threshold_mode": "atr(3.0x/1.8x)",
         "signals_json": "[\"1W move: -4.2%\", \"RSI14: 37 (oversold)\", \"Vol surge 1.8x\"]",
-        "created_at": "2026-12-24T12:46:31+00:00"
+        "created_at": "2026-12-24T13:17:40+00:00"
       },
       {
         "id": 26,
@@ -771,13 +771,13 @@
         "horizon_days": 63,
         "model_version": "stock_ensemble_v1",
         "role": "champion",
-        "rank": 2,
+        "rank": 1,
         "symbol": "TMCV.NS",
         "company_name": "Tata Motors Ltd.",
         "sector": "Capital Goods",
         "entry_price": 401.1,
-        "pred_return_pct": 5.95,
-        "score": 5.946,
+        "pred_return_pct": 6.44,
+        "score": 6.436,
         "atr_pct": 3.39,
         "target_upside_pct": 16.93,
         "max_downside_pct": 10.16,
@@ -786,7 +786,7 @@
         "risk_reward": 1.67,
         "threshold_mode": "atr(5.0x/3.0x)",
         "signals_json": "[\"1W move: -4.4%\", \"RSI14: 41 (oversold)\", \"High delivery 50%\"]",
-        "created_at": "2026-12-24T12:46:31+00:00"
+        "created_at": "2026-12-24T13:17:40+00:00"
       },
       {
         "id": 28,
@@ -795,13 +795,13 @@
         "horizon_days": 63,
         "model_version": "stock_ensemble_v1",
         "role": "champion",
-        "rank": 3,
+        "rank": 2,
         "symbol": "BAJAJHLDNG.NS",
         "company_name": "Bajaj Holdings & Investment Ltd.",
         "sector": "Financial Services",
         "entry_price": 11376.0,
-        "pred_return_pct": 5.52,
-        "score": 5.522,
+        "pred_return_pct": 5.69,
+        "score": 5.693,
         "atr_pct": 3.53,
         "target_upside_pct": 17.65,
         "max_downside_pct": 10.59,
@@ -810,7 +810,7 @@
         "risk_reward": 1.67,
         "threshold_mode": "atr(5.0x/3.0x)",
         "signals_json": "[\"1W move: -2.6%\", \"RSI14: 45 (oversold)\"]",
-        "created_at": "2026-12-24T12:46:31+00:00"
+        "created_at": "2026-12-24T13:17:40+00:00"
       },
       {
         "id": 29,
@@ -819,13 +819,13 @@
         "horizon_days": 63,
         "model_version": "stock_ensemble_v1",
         "role": "champion",
-        "rank": 4,
+        "rank": 3,
         "symbol": "HCLTECH.NS",
         "company_name": "HCL Technologies Ltd.",
         "sector": "Information Technology",
         "entry_price": 1394.0,
-        "pred_return_pct": 5.52,
-        "score": 5.52,
+        "pred_return_pct": 5.11,
+        "score": 5.114,
         "atr_pct": 3.29,
         "target_upside_pct": 16.43,
         "max_downside_pct": 9.86,
@@ -834,7 +834,7 @@
         "risk_reward": 1.67,
         "threshold_mode": "atr(5.0x/3.0x)",
         "signals_json": "[\"RS vs Nifty 21D: +3.1%\", \"3M mom: +9.7%\", \"RSI14: 43 (oversold)\"]",
-        "created_at": "2026-12-24T12:46:31+00:00"
+        "created_at": "2026-12-24T13:17:40+00:00"
       },
       {
         "id": 30,
@@ -843,13 +843,13 @@
         "horizon_days": 63,
         "model_version": "stock_ensemble_v1",
         "role": "champion",
-        "rank": 5,
+        "rank": 4,
         "symbol": "HAL.NS",
         "company_name": "Hindustan Aeronautics Ltd.",
         "sector": "Capital Goods",
         "entry_price": 5678.0,
         "pred_return_pct": 4.63,
-        "score": 4.629,
+        "score": 4.634,
         "atr_pct": 2.57,
         "target_upside_pct": 12.85,
         "max_downside_pct": 7.71,
@@ -858,7 +858,103 @@
         "risk_reward": 1.67,
         "threshold_mode": "atr(5.0x/3.0x)",
         "signals_json": "[\"RS vs Nifty 21D: +17.1%\", \"3M mom: +18.3%\", \"RSI14: 69 (extended)\", \"Near 52W high (-1.5%)\"]",
-        "created_at": "2026-12-24T12:46:31+00:00"
+        "created_at": "2026-12-24T13:17:40+00:00"
+      },
+      {
+        "id": 31,
+        "as_of_date": "2026-12-24",
+        "horizon": "1W",
+        "horizon_days": 5,
+        "model_version": "stock_ensemble_v1",
+        "role": "champion",
+        "rank": 1,
+        "symbol": "BOSCHLTD.NS",
+        "company_name": "Bosch Ltd.",
+        "sector": "Automobile and Auto Components",
+        "entry_price": 2900.0,
+        "pred_return_pct": 0.86,
+        "score": 0.862,
+        "atr_pct": 4.43,
+        "target_upside_pct": 6.64,
+        "max_downside_pct": 4.43,
+        "target_price": 3092.56,
+        "stop_price": 2771.53,
+        "risk_reward": 1.5,
+        "threshold_mode": "atr(1.5x/1.0x)",
+        "signals_json": "[\"RS vs Nifty 21D: +20.1%\", \"3M mom: +20.1%\", \"RSI14: 55 (constructive)\", \"Vol surge 3.3x\"]",
+        "created_at": "2026-12-24T13:17:40+00:00"
+      },
+      {
+        "id": 35,
+        "as_of_date": "2026-12-24",
+        "horizon": "1W",
+        "horizon_days": 5,
+        "model_version": "stock_ensemble_v1",
+        "role": "champion",
+        "rank": 5,
+        "symbol": "ZYDUSLIFE.NS",
+        "company_name": "Zydus Lifesciences Ltd.",
+        "sector": "Healthcare",
+        "entry_price": 1310.2,
+        "pred_return_pct": 0.3,
+        "score": 0.302,
+        "atr_pct": 2.44,
+        "target_upside_pct": 3.66,
+        "max_downside_pct": 2.44,
+        "target_price": 1358.15,
+        "stop_price": 1278.23,
+        "risk_reward": 1.5,
+        "threshold_mode": "atr(1.5x/1.0x)",
+        "signals_json": "[\"RS vs Nifty 21D: +8.1%\", \"3M mom: +12.7%\", \"RSI14: 64 (constructive)\", \"Near 52W high (-2.2%)\"]",
+        "created_at": "2026-12-24T13:17:40+00:00"
+      },
+      {
+        "id": 39,
+        "as_of_date": "2026-12-24",
+        "horizon": "1M",
+        "horizon_days": 21,
+        "model_version": "stock_ensemble_v1",
+        "role": "champion",
+        "rank": 4,
+        "symbol": "TMCV.NS",
+        "company_name": "Tata Motors Ltd.",
+        "sector": "Capital Goods",
+        "entry_price": 401.1,
+        "pred_return_pct": 1.52,
+        "score": 1.525,
+        "atr_pct": 3.39,
+        "target_upside_pct": 10.16,
+        "max_downside_pct": 6.09,
+        "target_price": 441.85,
+        "stop_price": 376.67,
+        "risk_reward": 1.67,
+        "threshold_mode": "atr(3.0x/1.8x)",
+        "signals_json": "[\"1W move: -4.4%\", \"RSI14: 41 (oversold)\", \"High delivery 50%\"]",
+        "created_at": "2026-12-24T13:17:40+00:00"
+      },
+      {
+        "id": 45,
+        "as_of_date": "2026-12-24",
+        "horizon": "3M",
+        "horizon_days": 63,
+        "model_version": "stock_ensemble_v1",
+        "role": "champion",
+        "rank": 5,
+        "symbol": "TCS.NS",
+        "company_name": "Tata Consultancy Services Ltd.",
+        "sector": "Information Technology",
+        "entry_price": 2474.9,
+        "pred_return_pct": 3.72,
+        "score": 3.72,
+        "atr_pct": 2.82,
+        "target_upside_pct": 14.12,
+        "max_downside_pct": 8.47,
+        "target_price": 2824.36,
+        "stop_price": 2265.28,
+        "risk_reward": 1.67,
+        "threshold_mode": "atr(5.0x/3.0x)",
+        "signals_json": "[\"3M mom: +17.6%\", \"RSI14: 44 (oversold)\"]",
+        "created_at": "2026-12-24T13:17:40+00:00"
       }
     ],
     "index_evaluations": [
@@ -947,7 +1043,7 @@
         "target_hit": 0,
         "stop_hit": 0,
         "outcome": "OPEN",
-        "evaluated_at": "2026-12-24T12:46:28+00:00"
+        "evaluated_at": "2026-12-24T13:17:31+00:00"
       },
       {
         "id": 2,
@@ -968,7 +1064,7 @@
         "target_hit": 0,
         "stop_hit": 0,
         "outcome": "OPEN",
-        "evaluated_at": "2026-12-24T12:46:28+00:00"
+        "evaluated_at": "2026-12-24T13:17:31+00:00"
       },
       {
         "id": 3,
@@ -989,7 +1085,7 @@
         "target_hit": 0,
         "stop_hit": 0,
         "outcome": "OPEN",
-        "evaluated_at": "2026-12-24T12:46:28+00:00"
+        "evaluated_at": "2026-12-24T13:17:31+00:00"
       },
       {
         "id": 4,
@@ -1010,7 +1106,7 @@
         "target_hit": 0,
         "stop_hit": 0,
         "outcome": "OPEN",
-        "evaluated_at": "2026-12-24T12:46:28+00:00"
+        "evaluated_at": "2026-12-24T13:17:31+00:00"
       },
       {
         "id": 5,
@@ -1031,7 +1127,7 @@
         "target_hit": 0,
         "stop_hit": 0,
         "outcome": "OPEN",
-        "evaluated_at": "2026-12-24T12:46:28+00:00"
+        "evaluated_at": "2026-12-24T13:17:31+00:00"
       },
       {
         "id": 6,
@@ -1052,7 +1148,7 @@
         "target_hit": 0,
         "stop_hit": 1,
         "outcome": "STOP_HIT",
-        "evaluated_at": "2026-12-24T12:46:28+00:00"
+        "evaluated_at": "2026-12-24T13:17:31+00:00"
       },
       {
         "id": 7,
@@ -1073,7 +1169,7 @@
         "target_hit": 0,
         "stop_hit": 0,
         "outcome": "OPEN",
-        "evaluated_at": "2026-12-24T12:46:28+00:00"
+        "evaluated_at": "2026-12-24T13:17:31+00:00"
       },
       {
         "id": 8,
@@ -1094,7 +1190,7 @@
         "target_hit": 0,
         "stop_hit": 0,
         "outcome": "OPEN",
-        "evaluated_at": "2026-12-24T12:46:28+00:00"
+        "evaluated_at": "2026-12-24T13:17:31+00:00"
       },
       {
         "id": 9,
@@ -1115,7 +1211,7 @@
         "target_hit": 0,
         "stop_hit": 0,
         "outcome": "OPEN",
-        "evaluated_at": "2026-12-24T12:46:28+00:00"
+        "evaluated_at": "2026-12-24T13:17:31+00:00"
       },
       {
         "id": 10,
@@ -1136,7 +1232,7 @@
         "target_hit": 0,
         "stop_hit": 0,
         "outcome": "OPEN",
-        "evaluated_at": "2026-12-24T12:46:28+00:00"
+        "evaluated_at": "2026-12-24T13:17:31+00:00"
       },
       {
         "id": 11,
@@ -1157,7 +1253,7 @@
         "target_hit": 0,
         "stop_hit": 0,
         "outcome": "OPEN",
-        "evaluated_at": "2026-12-24T12:46:28+00:00"
+        "evaluated_at": "2026-12-24T13:17:31+00:00"
       },
       {
         "id": 12,
@@ -1178,7 +1274,7 @@
         "target_hit": 0,
         "stop_hit": 0,
         "outcome": "OPEN",
-        "evaluated_at": "2026-12-24T12:46:28+00:00"
+        "evaluated_at": "2026-12-24T13:17:31+00:00"
       },
       {
         "id": 13,
@@ -1199,7 +1295,7 @@
         "target_hit": 0,
         "stop_hit": 0,
         "outcome": "OPEN",
-        "evaluated_at": "2026-12-24T12:46:28+00:00"
+        "evaluated_at": "2026-12-24T13:17:31+00:00"
       },
       {
         "id": 14,
@@ -1220,7 +1316,7 @@
         "target_hit": 0,
         "stop_hit": 0,
         "outcome": "OPEN",
-        "evaluated_at": "2026-12-24T12:46:28+00:00"
+        "evaluated_at": "2026-12-24T13:17:31+00:00"
       },
       {
         "id": 15,
@@ -1241,7 +1337,7 @@
         "target_hit": 0,
         "stop_hit": 0,
         "outcome": "OPEN",
-        "evaluated_at": "2026-12-24T12:46:28+00:00"
+        "evaluated_at": "2026-12-24T13:17:31+00:00"
       }
     ],
     "governance_decisions": [
