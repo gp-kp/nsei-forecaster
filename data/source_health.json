@@ -1,7 +1,7 @@
 {
   "mode": "incremental",
-  "window_start": "2026-12-16",
-  "window_end": "2026-12-29",
+  "window_start": "2026-12-17",
+  "window_end": "2026-12-30",
   "universe_source": "nse_archive",
   "universe_count": 100,
   "macro_requested": 21,
@@ -17,7 +17,7 @@
     "files_missing_or_holiday": 1,
     "rows_updated": 1200
   },
-  "db_max_date": "2026-12-28",
-  "db_total_rows": 147389,
+  "db_max_date": "2026-12-29",
+  "db_total_rows": 147510,
   "db_distinct_symbols": 121
 }
